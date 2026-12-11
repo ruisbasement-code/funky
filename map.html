@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Jackson Hole · Rendezvous Mountain – map preview</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#0d1521;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff}
+  canvas{display:block}
+  #load{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:6vh 7vw;
+    background:linear-gradient(180deg,#0b1626 0%,#1d3554 55%,#9db7d3 100%);transition:opacity .8s}
+  #load h1{font-size:clamp(28px,5vw,64px);letter-spacing:.04em;margin:0 0 .2em;font-weight:800;text-transform:uppercase}
+  #load p{opacity:.75;margin:0 0 2em}
+  #bar{height:4px;background:rgba(255,255,255,.2);border-radius:2px;max-width:520px}
+  #bar i{display:block;height:100%;width:0;background:#fff;border-radius:2px;transition:width .3s}
+  #hud{position:fixed;left:18px;bottom:16px;font-size:12px;opacity:.85;text-shadow:0 1px 3px #0008;line-height:1.6}
+  #hud b{font-weight:700}
+  #btns{position:fixed;right:16px;top:16px;display:flex;gap:8px}
+  #btns button{font:600 13px system-ui;padding:9px 14px;border-radius:10px;border:1px solid #fff4;background:#0b1626aa;color:#fff;cursor:pointer;backdrop-filter:blur(6px)}
+  #btns button:hover{background:#1d3554cc}
+  .lbl{position:fixed;transform:translate(-50%,-100%);pointer-events:none;font:700 12px system-ui;letter-spacing:.03em;
+    padding:4px 8px;border-radius:6px;background:#0b1626b3;white-space:nowrap;border:1px solid #fff3}
+  .lbl::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:22px;background:#fff8}
+  body.shot #hud, body.shot #btns{display:none}
+</style>
+</head>
+<body>
+<div id="load"><h1>Rendezvous Mountain</h1><p>Jackson Hole, Wyoming · <span id="lstep">Loading</span></p><div id="bar"><i></i></div></div>
+<div id="btns"><button id="tour">▶ Cinematic tour</button><button id="labels">Trail map</button><button id="views">Next viewpoint</button></div>
+<div id="hud"><b>Fly:</b> drag to look · W A S D move · Q / E down / up · Shift = fast<br><span id="pos"></span></div>
+<script type="module" src="/src/map/preview.js"></script>
+</body>
+</html>

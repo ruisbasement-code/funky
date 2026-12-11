@@ -1,0 +1,174 @@
+{
+ "width": 1211,
+ "height": 1030,
+ "sizeX": 4192.508369584172,
+ "sizeZ": 3556.2544888884972,
+ "hmin": 1937.4737743652674,
+ "hmax": 3272.4780664111636,
+ "bbox": {
+  "south": 43.576,
+  "north": 43.608,
+  "west": -110.892,
+  "east": -110.84
+ },
+ "far": {
+  "res": 768,
+  "size": 44000,
+  "hmin": 1809.9380822334144,
+  "hmax": 4165.480861196148
+ },
+ "landmarks": [
+  {
+   "name": "Tram Top \u00b7 Corbet's Cabin",
+   "x": -392.9,
+   "z": -583.5,
+   "type": "summit",
+   "conf": "high"
+  },
+  {
+   "name": "Corbet's Couloir",
+   "x": -195.4,
+   "z": -475.5,
+   "type": "couloir",
+   "difficulty": "expert",
+   "conf": "high"
+  },
+  {
+   "name": "S&S Couloir",
+   "x": -195.4,
+   "z": -429.6,
+   "type": "couloir",
+   "difficulty": "expert",
+   "conf": "medium"
+  },
+  {
+   "name": "Tower 3 Chute",
+   "x": 600.9,
+   "z": -344.1,
+   "type": "chute",
+   "difficulty": "double-black",
+   "conf": "medium"
+  },
+  {
+   "name": "Expert Chutes",
+   "x": 186.6,
+   "z": -483.6,
+   "type": "chute",
+   "difficulty": "expert",
+   "conf": "low"
+  },
+  {
+   "name": "Rendezvous Trail",
+   "x": 192.1,
+   "z": -107.0,
+   "type": "run",
+   "difficulty": "blue",
+   "conf": "medium"
+  },
+  {
+   "name": "Grand",
+   "x": 504.4,
+   "z": -79.4,
+   "type": "run",
+   "difficulty": "black",
+   "conf": "medium"
+  },
+  {
+   "name": "Bivouac",
+   "x": -60.6,
+   "z": 155.4,
+   "type": "run",
+   "difficulty": "black",
+   "conf": "low"
+  },
+  {
+   "name": "Hoback",
+   "x": 911.3,
+   "z": 572.2,
+   "type": "run",
+   "difficulty": "black",
+   "conf": "low"
+  },
+  {
+   "name": "South Pass Traverse",
+   "x": 1026.5,
+   "z": 231.7,
+   "type": "cat track",
+   "difficulty": "green",
+   "conf": "medium"
+  },
+  {
+   "name": "Tensleep Traverse",
+   "x": 98.7,
+   "z": -328.0,
+   "type": "cat track",
+   "difficulty": "green",
+   "conf": "medium"
+  },
+  {
+   "name": "Rendezvous Bowl",
+   "x": -244.1,
+   "z": -328.0,
+   "type": "bowl",
+   "difficulty": "black",
+   "conf": "high"
+  },
+  {
+   "name": "Tensleep Bowl",
+   "x": 67.5,
+   "z": -414.3,
+   "type": "bowl",
+   "difficulty": "double-black",
+   "conf": "medium"
+  },
+  {
+   "name": "Laramie Bowl",
+   "x": 597.2,
+   "z": -3.5,
+   "type": "bowl",
+   "difficulty": "black",
+   "conf": "medium"
+  },
+  {
+   "name": "Cheyenne Bowl",
+   "x": 396.4,
+   "z": 431.6,
+   "type": "bowl",
+   "difficulty": "black",
+   "conf": "medium"
+  },
+  {
+   "name": "Riverton Bowl",
+   "x": 1019.6,
+   "z": -155.4,
+   "type": "bowl",
+   "difficulty": "black",
+   "conf": "medium"
+  },
+  {
+   "name": "Cirque",
+   "x": 569.5,
+   "z": -638.7,
+   "type": "bowl",
+   "difficulty": "black",
+   "conf": "low"
+  },
+  {
+   "name": "Granite Canyon Gate",
+   "x": -434.5,
+   "z": -535.2,
+   "type": "gate",
+   "difficulty": null,
+   "conf": "medium"
+  },
+  {
+   "name": "Rock Springs Gate",
+   "x": -347.9,
+   "z": -127.7,
+   "type": "gate",
+   "difficulty": null,
+   "conf": "medium"
+  }
+ ],
+ "source": "AWS Terrain Tiles (Terrarium; USGS 3DEP in the US), zoom 15 / 12"
+}
