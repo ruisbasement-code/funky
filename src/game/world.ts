@@ -28,6 +28,16 @@ type MapModule = {
 
 const mapModules = import.meta.glob<MapModule>('../map/index.ts');
 
+/** Lifts (src/lifts): tram, gondola and chairlifts placed on the map. Optional, like the map. */
+interface LiftsHandle {
+  update(dt: number, camera: THREE.Camera): void;
+  dispose(): void;
+}
+type LiftsModule = {
+  createLifts(o: { scene: THREE.Scene; renderer: THREE.WebGLRenderer; map: MapHandle; quality?: 'high' | 'medium' | 'low' }): LiftsHandle;
+};
+const liftModules = import.meta.glob<LiftsModule>('../lifts/index.js');
+
 const ZONES = [
   { title: 'Rendezvous Bowl', subtitle: 'Jackson Hole · Summit 10,450 ft', scene: 'goldenHour' as const, seed: 44 },
   { title: 'Cody Bowl', subtitle: 'Jackson Hole · Backside', scene: 'bluebird' as const, seed: 12 },
@@ -78,9 +88,16 @@ export function worldScreen(router: Router): Screen {
           scene,
           renderer,
           quality: quality === 'ultra' ? 'high' : quality,
-          onProgress: (p) => progress(0.1 + p * 0.9),
+          onProgress: (p) => progress(0.1 + p * 0.85),
         });
-        ready = () => mountMap(renderer, scene, camera, map);
+        const liftLoader = Object.values(liftModules)[0];
+        let lifts: LiftsHandle | null = null;
+        if (liftLoader) {
+          const lm = await liftLoader();
+          lifts = lm.createLifts({ scene, renderer, map, quality: quality === 'ultra' ? 'high' : quality });
+        }
+        progress(1);
+        ready = () => mountMap(renderer, scene, camera, map, lifts);
       },
     });
 
@@ -114,7 +131,7 @@ export function worldScreen(router: Router): Screen {
     );
   };
 
-  const mountMap = (renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, map: MapHandle) => {
+  const mountMap = (renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, map: MapHandle, lifts: LiftsHandle | null = null) => {
     el.replaceChildren(renderer.domElement, hud());
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
@@ -138,6 +155,7 @@ export function worldScreen(router: Router): Screen {
       const dt = clock.getDelta();
       controls.update();
       map.update?.(dt, camera);
+      lifts?.update(dt, camera);
       renderer.render(scene, camera);
       raf = requestAnimationFrame(loop);
     };
@@ -146,6 +164,7 @@ export function worldScreen(router: Router): Screen {
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', fit);
       controls.dispose();
+      lifts?.dispose();
       map.dispose();
       renderer.dispose();
     };

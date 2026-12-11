@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { createJacksonHoleMap } from './JacksonHoleMap.js';
+import { createLifts } from '../lifts/index.js';
 
 const params = new URLSearchParams(location.search);
 const shot = params.get('shot');
@@ -25,6 +26,8 @@ const map = await createJacksonHoleMap({
 const L = Object.fromEntries(map.landmarks.map((l) => [l.name, l]));
 const tram = L["Tram Top · Corbet's Cabin"];
 const g = map.getHeightAt;
+const lifts = createLifts({ scene, renderer, map, quality: params.get('q') || 'high', timeScale: Number(params.get('ts') || 1) });
+window.__lifts = lifts;
 
 // viewpoints: [camX, camZ, heightAboveGround, lookX, lookZ, lookHeightAboveGround]
 const views = [
@@ -41,7 +44,26 @@ const views = [
   views.push(["Corbet's & S&S couloirs from Tensleep Bowl", a.x + dx / n * 260 + dz / n * 40, a.z + dz / n * 260 - dx / n * 40, 45, a.x, a.z, -25]);
   views.push(['Trail map overview', 600, 1400, 1300, 200, -250, 0]);
 }
-let vi = Number(shot ?? 0) % views.length;
+{ // lift viewpoints, framed from the surveyed lift lines
+  const LF = Object.fromEntries(lifts.lifts.map((l) => [l.id, l]));
+  const station = (lf, which, back, side, h, lookIn = 6, lookH = 4) => {
+    const f = lf.layout.frames[which], r = lf.layout.r, o = f.origin, i = f.inward;
+    return [o.x - i.x * back + r.x * side, o.z - i.z * back + r.z * side, h, o.x + i.x * lookIn, o.z + i.z * lookIn, lookH];
+  };
+  const tower = (lf, k, back, side, h, lookH) => {
+    const t = lf.layout.towers[k], d = lf.layout.d, r = lf.layout.r;
+    return [t.base.x - d.x * back + r.x * side, t.base.z - d.z * back + r.z * side, h, t.base.x, t.base.z, lookH];
+  };
+  views.push(['Lifts: Aerial Tram tower', ...tower(LF.tram, 2, 120, 90, 25, 35)]);
+  views.push(['Lifts: Sublette chairs', ...tower(LF.sublette, 5, 30, 14, 5, 8)]);
+  views.push(['Lifts: Thunder base terminal', ...station(LF.thunder, 'bottom', 45, 30, 14, 8, 2)]);
+  views.push(['Lifts: Bridger Gondola summit lodge', ...station(LF.bridger, 'top', 55, -30, 14, 10, 4)]);
+  views.push(['Lifts: Tram dock, Teton Village', ...station(LF.tram, 'bottom', 70, 40, 14, 6, 8)]);
+  views.push(['Lifts: Tram top & summit', ...station(LF.tram, 'top', 90, 50, 25, 8, 6)]);
+  views.push(['Lifts: overview from the east', 2300, 900, 420, 700, -200, 50]);
+}
+if (params.get('cam')) views.push(['Custom', ...params.get('cam').split(',').map(Number)]);
+let vi = params.get('cam') ? views.length - 1 : Number(shot ?? 0) % views.length;
 const look = new THREE.Euler(0, 0, 0, 'YXZ');
 function setView(i) {
   const [, cx, cz, ch, lx, lz, lh] = views[i];
@@ -127,6 +149,7 @@ function frame() {
   const floor = g(camera.position.x, camera.position.z) + 1.8;
   if (camera.position.y < floor) camera.position.y = floor;
   map.update(dt, camera);
+  lifts.update(dt, camera);
   renderer.render(scene, camera);
   overlay.visible = showLabels;
   for (const { l, d } of labels) {
