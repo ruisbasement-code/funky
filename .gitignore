@@ -1,0 +1,12 @@
+node_modules/
+dist/
+screenshots/
+*.log
+.DS_Store
+.vite/
+.env
+.env.*
+__pycache__/
+*.pyc
+tools/map/cache/
+tools/map/raw/
