@@ -4,11 +4,16 @@ from scipy.ndimage import gaussian_filter, zoom, map_coordinates
 HERE=os.path.dirname(os.path.abspath(__file__))
 WORK=os.environ.get("JH_WORK",os.path.join(HERE,".work")); os.makedirs(os.path.join(WORK,"tiles12"),exist_ok=True)
 OUT=os.path.join(HERE,"..","..","public","map")
-S,N,W,E=43.576,43.608,-110.892,-110.840
+S,N,W,E=43.576,43.608,-110.892,-110.818  # east edge extended to Teton Village (base area)
 H=np.load(os.path.join(WORK,"h_raw.npy"))
 rows,cols=H.shape
 mpp_x=( (E-W)/360*40075016.7*math.cos(math.radians((S+N)/2)) )/cols
 mpp_y=((N-S)/360*40007863)/rows
+# world frame is fixed to the first map version (centre of the original upper-mountain grid), so that
+# coordinates stay stable when the grid grows; the grid shares its NW corner with that version.
+mpp_x,mpp_y=3.4620217750488624,3.4526742610567935
+ORIGIN_X,ORIGIN_Z=1211*mpp_x/2,1030*mpp_y/2     # grid metres from the NW corner to world (0,0)
+ORIGIN_LAT,ORIGIN_LON=43.592,-110.866
 print("cell m",mpp_x,mpp_y)
 # --- smooth: heavier blur on artefact-prone gentle terrain, lighter on cliffs
 h1=gaussian_filter(H,2.0); h3=gaussian_filter(H,3.5)
@@ -20,6 +25,11 @@ import importlib.util
 _spec=importlib.util.spec_from_file_location("features",os.path.join(os.path.dirname(os.path.abspath(__file__)),"features.py"))
 FEAT=importlib.util.module_from_spec(_spec); _spec.loader.exec_module(FEAT)
 h,FM,FEATS,FX=FEAT.build(h)
+_spec=importlib.util.spec_from_file_location("village",os.path.join(os.path.dirname(os.path.abspath(__file__)),"village.py"))
+VIL=importlib.util.module_from_spec(_spec); _spec.loader.exec_module(VIL)
+h,VM,VILLAGE=VIL.build(h,FEAT.ll2px,mpp_x,mpp_y,ORIGIN_X,ORIGIN_Z)
+json.dump(VILLAGE,open(f"{OUT}/village.json","w"),separators=(',',':'))
+Image.fromarray((np.clip(np.dstack([VM['road'],VM['path'],np.maximum(VM['lot'],VM['building'])]),0,1)*255).astype(np.uint8)).save(f"{OUT}/ground.png")
 gy,gx=np.gradient(h,mpp_y,mpp_x)
 slope=np.degrees(np.arctan(np.hypot(gx,gy)))
 # world: x east, z south, y up. gy is d/drow (south) 
@@ -44,6 +54,7 @@ treeline=np.clip((3010-h)/220,0,1)
 dens=treeline*np.clip((38-slope)/10,0,1)*np.clip(clump+0.35,0,1)*(1-rock)
 dens*=np.clip(1-np.clip(conc,0,99)/25,0.4,1)   # thinner on ridgetops
 dens*=(1-FM['corridor'])*(1-FM['glade']*0.85)*(1-FM['lift'])
+dens*=(1-VM['notrees'])*(1-VM['open']*0.85)
 dens=gaussian_filter(dens,1.5)
 dens*=(1-FM['corridor']*0.9)*(1-FM['lift'])
 Image.fromarray((np.clip(np.dstack([FM["groomed"],FM["corridor"],FM["cat"]]),0,1)*255).astype(np.uint8)).save(f"{OUT}/runs.png")
@@ -64,7 +75,7 @@ hgt=rng.uniform(9,22,len(x))*np.clip((3080-el)/300,0.35,1)   # krummholz near tr
 rot=rng.uniform(0,6.283,len(x))
 print("trees",len(x))
 # coordinates relative to centre
-cx,cz=Wm/2,Hm/2
+cx,cz=ORIGIN_X,ORIGIN_Z
 np.stack([x-cx,z-cz,hgt,rot],1).astype('<f4').tofile(f"{OUT}/trees.bin")
 # --- rocks
 cand=400000
@@ -78,7 +89,7 @@ np.stack([x-cx,z-cz,sc,rng.uniform(0,6.283,len(x))],1).astype('<f4').tofile(f"{O
 Z=12
 def t(lat,lon):
     n2=2**Z; return (lon+180)/360*n2,(1-math.asinh(math.tan(math.radians(lat)))/math.pi)/2*n2
-clat,clon=(S+N)/2,(W+E)/2
+clat,clon=ORIGIN_LAT,ORIGIN_LON
 R=22000; dlat=R/111320; dlon=R/(111320*math.cos(math.radians(clat)))
 fx0,fy0=t(clat+dlat,clon-dlon); fx1,fy1=t(clat-dlat,clon+dlon)
 TX=range(int(fx0),int(fx1)+1); TY=range(int(fy0),int(fy1)+1)
@@ -119,7 +130,7 @@ anch={k:[round(a,1) for a in px2xz(*v)] for k,v in FX["anchors"].items()}
 P=lambda q:[round(a,1) for a in px2xz(*q)]
 lifts={k:{**v,"bottom":P(v["bottom"]),"top":P(v["top"]),"pylons":[P(q) for q in v["pylons"]]} for k,v in FX["lifts"].items()}
 json.dump({"source":"OpenStreetMap (© OpenStreetMap contributors, ODbL) fitted to the DEM","anchors":anch,"lifts":lifts,"features":features},open(f"{OUT}/features.json","w"))
-meta={"width":cols,"height":rows,"sizeX":Wm,"sizeZ":Hm,"hmin":hmin,"hmax":hmax,
+meta={"width":cols,"height":rows,"sizeX":Wm,"sizeZ":Hm,"x0":-cx,"z0":-cz,"hmin":hmin,"hmax":hmax,
       "bbox":{"south":S,"north":N,"west":W,"east":E},
       "far":{"res":FR,"size":2*R,"hmin":fmin,"hmax":fmax},
       "landmarks":L,"source":"AWS Terrain Tiles (Terrarium; USGS 3DEP in the US), zoom 15 / 12; runs and lifts: OpenStreetMap (© OpenStreetMap contributors, ODbL)"}

@@ -4,7 +4,7 @@ Z=15
 WORK=os.environ.get("JH_WORK",os.path.join(os.path.dirname(os.path.abspath(__file__)),".work")); os.makedirs(os.path.join(WORK,"tiles"),exist_ok=True)
 def t(lat,lon):
     n=2**Z; x=(lon+180)/360*n; y=(1-math.asinh(math.tan(math.radians(lat)))/math.pi)/2*n; return x,y
-S,N,W,E=43.576,43.608,-110.892,-110.840
+S,N,W,E=43.576,43.608,-110.892,-110.818  # east edge extended to Teton Village (base area)
 x0,y0=t(N,W); x1,y1=t(S,E)
 tx=range(int(x0),int(x1)+1); ty=range(int(y0),int(y1)+1)
 print(len(tx),len(ty))

@@ -1,15 +1,17 @@
 {
- "width": 1211,
+ "width": 1724,
  "height": 1030,
- "sizeX": 4192.508369584172,
+ "sizeX": 5968.525540184239,
  "sizeZ": 3556.2544888884972,
- "hmin": 1937.4737743652674,
+ "x0": -2096.254184792086,
+ "z0": -1778.1272444442486,
+ "hmin": 1907.6890407126932,
  "hmax": 3272.4780664111636,
  "bbox": {
   "south": 43.576,
   "north": 43.608,
   "west": -110.892,
-  "east": -110.84
+  "east": -110.818
  },
  "far": {
   "res": 768,
@@ -31,6 +33,14 @@
    "z": -433.8,
    "type": "couloir",
    "difficulty": "expert",
+   "conf": "high"
+  },
+  {
+   "name": "Cowboy Couloir",
+   "x": 2076.4,
+   "z": -100.8,
+   "type": "couloir",
+   "difficulty": "black",
    "conf": "high"
   },
   {
@@ -226,6 +236,22 @@
    "conf": "high"
   },
   {
+   "name": "Antelope Flats",
+   "x": 2763.6,
+   "z": -285.4,
+   "type": "run",
+   "difficulty": "green",
+   "conf": "high"
+  },
+  {
+   "name": "Ashley Ridge",
+   "x": 2510.4,
+   "z": -667.4,
+   "type": "run",
+   "difficulty": "black",
+   "conf": "high"
+  },
+  {
    "name": "Avalanche",
    "x": 1662.0,
    "z": -478.5,
@@ -239,6 +265,22 @@
    "z": -1246.8,
    "type": "run",
    "difficulty": "double-black",
+   "conf": "high"
+  },
+  {
+   "name": "Beaver Tooth",
+   "x": 2455.1,
+   "z": -569.4,
+   "type": "run",
+   "difficulty": "black",
+   "conf": "high"
+  },
+  {
+   "name": "Big Horn",
+   "x": 3112.3,
+   "z": -1637.4,
+   "type": "run",
+   "difficulty": "black",
    "conf": "high"
   },
   {
@@ -271,6 +313,22 @@
    "z": -792.7,
    "type": "run",
    "difficulty": "black",
+   "conf": "high"
+  },
+  {
+   "name": "Bronco",
+   "x": 2942.1,
+   "z": -482.6,
+   "type": "run",
+   "difficulty": "green",
+   "conf": "high"
+  },
+  {
+   "name": "Buck Run",
+   "x": 3045.2,
+   "z": -1136.9,
+   "type": "run",
+   "difficulty": "blue",
    "conf": "high"
   },
   {
@@ -322,11 +380,27 @@
    "conf": "high"
   },
   {
+   "name": "Crags Run",
+   "x": 2248.6,
+   "z": -1759.3,
+   "type": "run",
+   "difficulty": "blue",
+   "conf": "high"
+  },
+  {
    "name": "Croaky Point",
    "x": 1592.9,
    "z": -929.7,
    "type": "run",
    "difficulty": "blue",
+   "conf": "high"
+  },
+  {
+   "name": "Crowheart",
+   "x": 3396.3,
+   "z": -1642.1,
+   "type": "run",
+   "difficulty": "black",
    "conf": "high"
   },
   {
@@ -351,6 +425,14 @@
    "z": -785.0,
    "type": "run",
    "difficulty": "black",
+   "conf": "high"
+  },
+  {
+   "name": "Eagle's Rest",
+   "x": 2683.3,
+   "z": 95.3,
+   "type": "run",
+   "difficulty": "green",
    "conf": "high"
   },
   {
@@ -419,8 +501,8 @@
   },
   {
    "name": "Gros Ventre",
-   "x": 1318.5,
-   "z": -697.5,
+   "x": 1413.8,
+   "z": -528.3,
    "type": "run",
    "difficulty": "blue",
    "conf": "high"
@@ -434,11 +516,27 @@
    "conf": "high"
   },
   {
+   "name": "Hanna",
+   "x": 2931.6,
+   "z": -809.9,
+   "type": "run",
+   "difficulty": "blue",
+   "conf": "high"
+  },
+  {
    "name": "Hoops Gap",
    "x": 856.7,
    "z": -291.3,
    "type": "run",
    "difficulty": "double-black",
+   "conf": "high"
+  },
+  {
+   "name": "Jackson Face",
+   "x": 2270.1,
+   "z": -297.9,
+   "type": "run",
+   "difficulty": "black",
    "conf": "high"
   },
   {
@@ -450,9 +548,17 @@
    "conf": "high"
   },
   {
+   "name": "Kemmerer (Lower)",
+   "x": 2423.0,
+   "z": -1015.8,
+   "type": "run",
+   "difficulty": "blue",
+   "conf": "high"
+  },
+  {
    "name": "Kemmerer (Upper)",
-   "x": 1977.5,
-   "z": -1666.7,
+   "x": 2047.8,
+   "z": -1530.9,
    "type": "run",
    "difficulty": "black",
    "conf": "high"
@@ -483,10 +589,26 @@
   },
   {
    "name": "Lower Sundance",
-   "x": 2011.1,
-   "z": -393.7,
+   "x": 2351.3,
+   "z": -66.0,
    "type": "run",
    "difficulty": "blue",
+   "conf": "high"
+  },
+  {
+   "name": "Lower Teewinot",
+   "x": 3032.6,
+   "z": -164.4,
+   "type": "run",
+   "difficulty": "green",
+   "conf": "high"
+  },
+  {
+   "name": "Lower Werner",
+   "x": 2841.5,
+   "z": -231.4,
+   "type": "run",
+   "difficulty": "green",
    "conf": "high"
   },
   {
@@ -503,6 +625,22 @@
    "z": -1459.5,
    "type": "run",
    "difficulty": "double-black",
+   "conf": "high"
+  },
+  {
+   "name": "Moran",
+   "x": 2605.7,
+   "z": -1471.9,
+   "type": "run",
+   "difficulty": "blue",
+   "conf": "high"
+  },
+  {
+   "name": "Nez Perce",
+   "x": 2124.4,
+   "z": -461.1,
+   "type": "run",
+   "difficulty": "blue",
    "conf": "high"
   },
   {
@@ -546,6 +684,14 @@
    "conf": "high"
   },
   {
+   "name": "Pooh Bear",
+   "x": 2749.9,
+   "z": 27.3,
+   "type": "run",
+   "difficulty": "green",
+   "conf": "high"
+  },
+  {
    "name": "Powder 8",
    "x": -1710.6,
    "z": 783.3,
@@ -578,6 +724,14 @@
    "conf": "high"
   },
   {
+   "name": "Secret Slope",
+   "x": 3172.3,
+   "z": -995.0,
+   "type": "run",
+   "difficulty": "black",
+   "conf": "high"
+  },
+  {
    "name": "Shot 7",
    "x": 1586.5,
    "z": -1624.3,
@@ -603,16 +757,16 @@
   },
   {
    "name": "Slalom",
-   "x": 1926.5,
-   "z": -210.8,
+   "x": 2055.9,
+   "z": -116.1,
    "type": "run",
    "difficulty": "blue",
    "conf": "high"
   },
   {
    "name": "Sleeping Indian",
-   "x": 1889.4,
-   "z": -1157.9,
+   "x": 1938.7,
+   "z": -1053.1,
    "type": "run",
    "difficulty": "blue",
    "conf": "high"
@@ -621,6 +775,14 @@
    "name": "Snag Tree",
    "x": 386.3,
    "z": -901.0,
+   "type": "run",
+   "difficulty": "black",
+   "conf": "high"
+  },
+  {
+   "name": "Solitude Gully",
+   "x": 2500.5,
+   "z": -1145.5,
    "type": "run",
    "difficulty": "black",
    "conf": "high"
@@ -650,6 +812,14 @@
    "conf": "high"
   },
   {
+   "name": "St John's",
+   "x": 3088.5,
+   "z": -1266.9,
+   "type": "run",
+   "difficulty": "blue",
+   "conf": "high"
+  },
+  {
    "name": "Sundance",
    "x": 1598.9,
    "z": -758.6,
@@ -659,8 +829,8 @@
   },
   {
    "name": "Sundog",
-   "x": 1783.6,
-   "z": -1092.1,
+   "x": 1847.0,
+   "z": -995.0,
    "type": "run",
    "difficulty": "blue",
    "conf": "high"
@@ -671,6 +841,30 @@
    "z": -828.2,
    "type": "run",
    "difficulty": "black",
+   "conf": "high"
+  },
+  {
+   "name": "Symmetry",
+   "x": 2741.5,
+   "z": -1694.0,
+   "type": "run",
+   "difficulty": "blue",
+   "conf": "high"
+  },
+  {
+   "name": "Teewinot",
+   "x": 2781.0,
+   "z": -1274.7,
+   "type": "run",
+   "difficulty": "blue",
+   "conf": "high"
+  },
+  {
+   "name": "Teewinot Gully",
+   "x": 3103.7,
+   "z": -645.7,
+   "type": "run",
+   "difficulty": "green",
    "conf": "high"
   },
   {
@@ -714,9 +908,25 @@
    "conf": "high"
   },
   {
+   "name": "Upper Hanna",
+   "x": 2806.6,
+   "z": -1039.1,
+   "type": "run",
+   "difficulty": "blue",
+   "conf": "high"
+  },
+  {
    "name": "Upper Sundance",
    "x": 1144.5,
    "z": -974.6,
+   "type": "run",
+   "difficulty": "blue",
+   "conf": "high"
+  },
+  {
+   "name": "Upper Werner",
+   "x": 2692.8,
+   "z": -1632.2,
    "type": "run",
    "difficulty": "blue",
    "conf": "high"
@@ -730,19 +940,43 @@
    "conf": "high"
   },
   {
-   "name": "Wide Open",
-   "x": 1906.1,
-   "z": -1552.2,
+   "name": "Werner",
+   "x": 2737.3,
+   "z": -1064.2,
    "type": "run",
    "difficulty": "blue",
    "conf": "high"
   },
   {
+   "name": "Wide Open",
+   "x": 1936.1,
+   "z": -1456.0,
+   "type": "run",
+   "difficulty": "blue",
+   "conf": "high"
+  },
+  {
+   "name": "Grizzly Glade",
+   "x": 2418.0,
+   "z": -1660.5,
+   "type": "glade",
+   "difficulty": "double-black",
+   "conf": "high"
+  },
+  {
    "name": "Moran Woods",
-   "x": 2029.2,
-   "z": -1354.6,
+   "x": 2130.7,
+   "z": -1278.3,
    "type": "glade",
    "difficulty": "black",
+   "conf": "high"
+  },
+  {
+   "name": "Washakie Glade",
+   "x": 2247.8,
+   "z": -1562.8,
+   "type": "glade",
+   "difficulty": "double-black",
    "conf": "high"
   },
   {
@@ -775,6 +1009,14 @@
    "z": -93.6,
    "type": "cat track",
    "difficulty": "double-black",
+   "conf": "high"
+  },
+  {
+   "name": "Eagle's Rest Cutoff",
+   "x": 2790.7,
+   "z": 290.7,
+   "type": "cat track",
+   "difficulty": "blue",
    "conf": "high"
   },
   {
@@ -835,8 +1077,8 @@
   },
   {
    "name": "Moran Traverse",
-   "x": 1804.9,
-   "z": -1294.3,
+   "x": 1848.2,
+   "z": -1308.1,
    "type": "cat track",
    "difficulty": "blue",
    "conf": "high"
@@ -882,17 +1124,57 @@
    "conf": "high"
   },
   {
+   "name": "Saratoga Bowl Traverse",
+   "x": 3418.3,
+   "z": -1317.2,
+   "type": "cat track",
+   "difficulty": "black",
+   "conf": "high"
+  },
+  {
+   "name": "Solitude Way",
+   "x": 2620.9,
+   "z": -93.8,
+   "type": "cat track",
+   "difficulty": "green",
+   "conf": "high"
+  },
+  {
    "name": "South Pass Traverse",
-   "x": 1383.6,
-   "z": -16.9,
+   "x": 1684.8,
+   "z": -334.6,
    "type": "cat track",
    "difficulty": "blue",
    "conf": "high"
   },
   {
    "name": "Teton Traverse",
-   "x": 1452.1,
-   "z": -500.6,
+   "x": 1633.7,
+   "z": -588.1,
+   "type": "cat track",
+   "difficulty": "blue",
+   "conf": "high"
+  },
+  {
+   "name": "Togwotee Pass Traverse",
+   "x": 2510.2,
+   "z": -1294.8,
+   "type": "cat track",
+   "difficulty": "blue",
+   "conf": "high"
+  },
+  {
+   "name": "U.P. Connection",
+   "x": 2202.6,
+   "z": 231.0,
+   "type": "cat track",
+   "difficulty": "blue",
+   "conf": "high"
+  },
+  {
+   "name": "Union Pass Connection",
+   "x": 2171.7,
+   "z": 307.6,
    "type": "cat track",
    "difficulty": "blue",
    "conf": "high"
@@ -907,8 +1189,8 @@
   },
   {
    "name": "Way Home",
-   "x": 2000.0,
-   "z": 504.3,
+   "x": 2000.1,
+   "z": 471.5,
    "type": "cat track",
    "difficulty": "blue",
    "conf": "high"

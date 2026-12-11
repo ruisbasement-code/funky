@@ -27,6 +27,7 @@ Jump straight to a screen while developing: `?screen=menu|discipline|gear|rider|
 | `src/state/` | Player profile and settings (saved to localStorage) |
 | `src/game/world.ts` | Hand-off to the map: loading screen + 3D view |
 | `src/map/` | **Map module (other thread)**: `src/map/index.ts` exports `createJacksonHoleMap({ scene, renderer, onProgress })` |
+| `src/map/village.js` | Teton Village and the on-mountain lodges (Corbet's Cabin, Gondola summit, Casper, Solitude) from OpenStreetMap footprints: stone plinths, timber walls, lit windows, snow-loaded roofs, decks, street lamps, chimney smoke |
 | `public/map/` | Map assets |
 | `src/lifts/` | **Lifts**: `createLifts({ scene, renderer, map })` adds the Aerial Tram, Bridger Gondola, Sublette, Thunder and Marmot (towers, ropes, chairs, cabins, terminals, summit lodge), animated |
 
@@ -41,4 +42,6 @@ Jump straight to a screen while developing: `?screen=menu|discipline|gear|rider|
 
 All brands (Northvane, Halcyon Supply, Kestrel Works, Glacio, Driftline, Talus & Co.) are fictional.
 
-Map data comes from public elevation data and OpenStreetMap (© OpenStreetMap contributors, ODbL). Scripts that rebuild the map assets live in `tools/map/`: `fetch.py` (elevation), `osm_fetch.py` (pistes and lifts into `tools/map/osm/jh_osm.json`), `bake.py` (fits runs, chutes, bowls, glades, traverses and lift lines onto the terrain through `features.py`), then `pack.py public/map/{height,trees,rocks,far}.bin`. Set `JH_WORK` for the scratch folder (default `tools/map/.work/`).
+Map data comes from public elevation data and OpenStreetMap (© OpenStreetMap contributors, ODbL). Scripts that rebuild the map assets live in `tools/map/`: `fetch.py` (elevation), `osm_fetch.py` (pistes and lifts into `tools/map/osm/jh_osm.json`), `bake.py` (fits runs, chutes, bowls, glades, traverses and lift lines onto the terrain through `features.py`, and levels building pads, benches roads and clears lots for Teton Village through `village.py`, from `tools/map/osm/jh_osm_village.json`), then `pack.py public/map/{height,trees,rocks,far}.bin`. Set `JH_WORK` for the scratch folder (default `tools/map/.work/`).
+
+The detailed terrain grid reaches east to Teton Village, so it is not centred on world (0,0): `meta.x0` / `meta.z0` give its north-west corner in world metres. World coordinates are unchanged from the first map version.

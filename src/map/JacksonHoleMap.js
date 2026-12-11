@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { Sky } from 'three/examples/jsm/objects/Sky.js';
 import { createTerrainMaterial } from './terrainMaterial.js';
+import { createVillage } from './village.js';
 import {
   createSpruceGeometry, createSpruceMaterial, createRockGeometry, createRockMaterial,
 } from './vegetation.js';
@@ -48,11 +49,13 @@ export async function createJacksonHoleMap({
   }, undefined, rej));
 
   const meta = await (await fetch(url('meta.json'))).json();
-  const featureData = await (await fetch(url('features.json'))).json(); tick('Reading survey data');
-  const [h16, f16, normalTex, maskTex, runsTex, farNormalTex, farMaskTex, treesF, rocksF] = await Promise.all([
+  const featureData = await (await fetch(url('features.json'))).json();
+  const villageData = await fetch(url('village.json')).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  tick('Reading survey data');
+  const [h16, f16, normalTex, maskTex, runsTex, groundTex, farNormalTex, farMaskTex, treesF, rocksF] = await Promise.all([
     bin('height.bin', Uint16Array).then((v) => { tick('Elevation model'); return v; }),
     bin('far.bin', Uint16Array).then((v) => { tick('Teton Range backdrop'); return v; }),
-    tex('normal.png'), tex('masks.png'), tex('runs.png'), tex('far_normal.png'), tex('far_masks.png'),
+    tex('normal.png'), tex('masks.png'), tex('runs.png'), tex('ground.png'), tex('far_normal.png'), tex('far_masks.png'),
     bin('trees.bin', Float32Array).then((v) => { tick('Forest survey'); return v; }),
     bin('rocks.bin', Float32Array),
   ]);
@@ -62,7 +65,8 @@ export async function createJacksonHoleMap({
 
   // ---------- height fields ----------
   const W = meta.width, H = meta.height, SX = meta.sizeX, SZ = meta.sizeZ;
-  const x0 = -SX / 2, z0 = -SZ / 2;
+  // grid corner in world metres (the grid grew east to Teton Village; world (0,0) stays put)
+  const x0 = meta.x0 ?? -SX / 2, z0 = meta.z0 ?? -SZ / 2, x1 = x0 + SX, z1 = z0 + SZ;
   const heights = new Float32Array(W * H);
   const hs = (meta.hmax - meta.hmin) / 65535;
   for (let i = 0; i < heights.length; i++) heights[i] = meta.hmin + h16[i] * hs;
@@ -76,7 +80,7 @@ export async function createJacksonHoleMap({
     const i = Math.floor(u), j = Math.floor(v), fu = u - i, fv = v - j, k = j * w + i;
     return (arr[k] * (1 - fu) + arr[k + 1] * fu) * (1 - fv) + (arr[k + w] * (1 - fu) + arr[k + w + 1] * fu) * fv;
   };
-  const inSection = (x, z) => x >= x0 && x <= -x0 && z >= z0 && z <= -z0;
+  const inSection = (x, z) => x >= x0 && x <= x1 && z >= z0 && z <= z1;
   const getHeightAt = (x, z) => (inSection(x, z)
     ? bilinear(heights, W, H, ((x - x0) / SX) * (W - 1), ((z - z0) / SZ) * (H - 1))
     : bilinear(farH, FR, FR, ((x + FS / 2) / FS) * (FR - 1), ((z + FS / 2) / FS) * (FR - 1)));
@@ -109,7 +113,7 @@ export async function createJacksonHoleMap({
     const edge = i === 0 || j === 0 || i === nx - 1 || j === nz - 1;
     return heights[Math.min(j * Q.stride, H - 1) * W + Math.min(i * Q.stride, W - 1)] - (edge ? 60 : 0);
   });
-  const terrainMat = createTerrainMaterial({ normalTex, maskTex, runsTex, x0, z0, sizeX: SX, sizeZ: SZ, far: false });
+  const terrainMat = createTerrainMaterial({ normalTex, maskTex, runsTex, groundTex, x0, z0, sizeX: SX, sizeZ: SZ, far: false });
   const terrain = new THREE.Mesh(terrainGeo, terrainMat);
   terrain.name = 'terrain'; terrain.receiveShadow = true; terrain.castShadow = true;
   group.add(terrain);
@@ -119,7 +123,7 @@ export async function createJacksonHoleMap({
   const fn = Math.floor((FR - 1) / Q.farStride) + 1;
   const farGeo = grid(fn, fn, FS, FS, -FS / 2, -FS / 2, (x, z) => {
     const h = bilinear(farH, FR, FR, ((x + FS / 2) / FS) * (FR - 1), ((z + FS / 2) / FS) * (FR - 1));
-    const m = 25; const inside = x > x0 + m && x < -x0 - m && z > z0 + m && z < -z0 - m;
+    const m = 25; const inside = x > x0 + m && x < x1 - m && z > z0 + m && z < z1 - m;
     return inside ? h - 80 : h;
   });
   const farMat = createTerrainMaterial({ normalTex: farNormalTex, maskTex: farMaskTex, x0: -FS / 2, z0: -FS / 2, sizeX: FS, sizeZ: FS, far: true });
@@ -210,12 +214,16 @@ export async function createJacksonHoleMap({
     ...f, path: f.path.map(([x, z]) => new THREE.Vector3(x, getHeightAt(x, z), z)),
   }));
   const anchors = Object.fromEntries(Object.entries(featureData.anchors).map(([k, [x, z]]) => [k, new THREE.Vector3(x, getHeightAt(x, z), z)]));
+  // Teton Village + on-mountain lodges (OpenStreetMap footprints)
+  const village = villageData ? createVillage({ data: villageData, getHeightAt }) : null;
+  if (village) group.add(village.group);
   scene.add(group);
   tick('Ready');
 
   // ---------- per-frame ----------
   let time = 0; const tmp = new THREE.Vector3(), fwd = new THREE.Vector3();
   function update(dt, camera) {
+    village?.update(dt, camera);
     time += dt;
     spruceMat.userData.uniforms && (spruceMat.userData.uniforms.uTime.value = time);
     const cp = camera.position;
@@ -238,10 +246,11 @@ export async function createJacksonHoleMap({
   }
 
   function dispose() {
+    village?.dispose();
     scene.remove(group);
     group.traverse((o) => { if (o.geometry) o.geometry.dispose(); });
     [terrainMat, farMat, spruceMat, rockMat, sky.material].forEach((m) => m.dispose());
-    [normalTex, maskTex, runsTex, farNormalTex, farMaskTex].forEach((t) => t.dispose());
+    [normalTex, maskTex, runsTex, groundTex, farNormalTex, farMaskTex].forEach((t) => t.dispose());
     scene.fog = null;
   }
 
@@ -253,5 +262,5 @@ export async function createJacksonHoleMap({
 
   // lift stations and towers from OpenStreetMap (world x/z), read by src/lifts
   const liftLines = featureData.lifts || {};
-  return { group, sun, sky, sunDir, meta, landmarks, features, anchors, liftLines, spawn, getHeightAt, update, dispose };
+  return { group, sun, sky, sunDir, meta, landmarks, features, anchors, liftLines, village: villageData, spawn, getHeightAt, update, dispose };
 }
