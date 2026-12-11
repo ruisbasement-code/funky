@@ -1,11 +1,12 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { Rider } from './rider';
+import { Rider, type PoseName } from './rider';
 import { profile } from '../state/profile';
 
 export type Focus = 'full' | 'upper' | 'head' | 'gear';
 
-const FOCI: Record<Focus, { pos: THREE.Vector3; target: THREE.Vector3 }> = {
+const FOCI: Record<Focus | 'air', { pos: THREE.Vector3; target: THREE.Vector3 }> = {
+  air: { pos: new THREE.Vector3(1.0, 1.9, 5.4), target: new THREE.Vector3(0, 1.3, 0) },
   full: { pos: new THREE.Vector3(0.8, 1.7, 4.6), target: new THREE.Vector3(0, 0.8, 0) },
   upper: { pos: new THREE.Vector3(0.5, 1.5, 2.7), target: new THREE.Vector3(0, 1.12, 0) },
   head: { pos: new THREE.Vector3(0.25, 1.66, 1.3), target: new THREE.Vector3(0, 1.5, 0) },
@@ -143,6 +144,13 @@ class Stage {
     this.focus = f;
   }
 
+  private pose: PoseName = 'stance';
+
+  setPose(p: PoseName) {
+    this.pose = p;
+    this.rider.setPose(p);
+  }
+
   private fit() {
     if (!this.host) return;
     const w = this.host.clientWidth || 1;
@@ -166,9 +174,10 @@ class Stage {
       if (this.idle > 2.5) this.yaw += (Math.sin(t * 0.35) * 0.35 - 0.45 - this.yaw) * dt * 0.6;
     }
     this.turntable.rotation.y = this.yaw;
+    this.rider.update(dt);
     this.rider.group.position.y = Math.sin(t * 1.6) * 0.004;
 
-    const goal = FOCI[this.focus];
+    const goal = this.pose === 'trick' ? FOCI.air : FOCI[this.focus];
     const k = 1 - Math.pow(0.002, dt);
     this.camPos.lerp(goal.pos, k);
     this.camTarget.lerp(goal.target, k);
