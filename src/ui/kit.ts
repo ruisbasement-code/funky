@@ -19,7 +19,7 @@ export function button(
   );
 }
 
-const STEPS = ['Discipline', 'Gear', 'Rider'] as const;
+const STEPS = ['Discipline', 'Gear', 'Rider', 'Drop zone'] as const;
 
 export function steps(active: number) {
   return h(
@@ -70,7 +70,7 @@ export function configLayout(o: {
       h(
         'div',
         { class: 'panel-head' },
-        h('span', { class: 'kicker' }, flow ? `Step ${o.step + 1} of 3` : o.kicker),
+        h('span', { class: 'kicker' }, flow ? `Step ${o.step + 1} of ${STEPS.length}` : o.kicker),
         h('h2', { class: 'display panel-title' }, o.title),
         h('p', { class: 'lead' }, o.lead),
       ),
@@ -80,7 +80,7 @@ export function configLayout(o: {
         { class: 'panel-foot' },
         ...(o.extraActions ?? []),
         h('span', { class: 'top-spacer' }),
-        button('primary', o.nextLabel, o.next, { iconAfter: flow && o.step === 2 ? 'play' : flow ? 'arrow' : 'check', sfx: 'select' }),
+        button('primary', o.nextLabel, o.next, { iconAfter: flow ? 'arrow' : 'check', sfx: 'select' }),
       ),
     ),
   );
