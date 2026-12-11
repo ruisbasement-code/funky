@@ -15,6 +15,7 @@ import { gearScreen } from './ui/screens/gear';
 import { riderScreen } from './ui/screens/rider';
 import { settingsScreen } from './ui/screens/settings';
 import { worldScreen } from './game/world';
+import { mountainScreen } from './ui/screens/mountain';
 import { stage } from './scene/stage';
 
 const app = document.getElementById('app')!;
@@ -53,10 +54,11 @@ async function boot() {
       router.register('gear', (p) => gearScreen(router, p));
       router.register('rider', (p) => riderScreen(router, p));
       router.register('settings', () => settingsScreen(router));
+      router.register('map', (p) => mountainScreen(router, p));
       router.register('world', () => worldScreen(router));
       bindSfx(document.body);
       const start = new URLSearchParams(location.search).get('screen');
-      const valid = ['menu', 'discipline', 'gear', 'rider', 'settings', 'world'] as const;
+      const valid = ['menu', 'discipline', 'gear', 'rider', 'settings', 'map', 'world'] as const;
       const target = valid.find((v) => v === start) ?? 'menu';
       router.go(target, { flow: target !== 'menu' && new URLSearchParams(location.search).has('flow') });
       progress(1);

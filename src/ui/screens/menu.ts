@@ -22,7 +22,7 @@ export function menuScreen(router: Router): Screen {
     { id: 'rider', label: 'Rider', caption: 'Outfit, colors & style', icon: 'rider', scene: 'aurora', seed: 4, size: [640, 360], action: () => router.go('rider') },
     { id: 'gear', label: 'Gear', caption: 'Boards, skis & brands', icon: 'board', scene: 'bluebird', seed: 9, size: [640, 360], action: () => router.go('gear') },
     { id: 'settings', label: 'Settings', caption: 'Graphics, audio, controls', icon: 'gear', scene: 'blueHour', seed: 15, size: [640, 360], action: () => router.go('settings') },
-    { id: 'map', label: 'Mountain', caption: 'Jackson Hole · coming next', icon: 'map', scene: 'topo', seed: 3, size: [960, 360], locked: true },
+    { id: 'map', label: 'Mountain', caption: 'Jackson Hole · choose where to drop in', icon: 'map', scene: 'topo', seed: 3, size: [960, 360], action: () => router.go('map') },
   ];
 
   const tileEls = tiles.map((t, i) => {
@@ -79,7 +79,7 @@ export function menuScreen(router: Router): Screen {
         { class: 'brand-block' },
         logo(),
         h('p', { class: 'tagline' }, 'Big mountain. Open lines. Your rules.'),
-        h('div', { class: 'location-card glass' }, icon('flag', 'icon sm'), h('span', {}, h('b', {}, 'Teton Village, Wyoming'), h('small', {}, 'Summit 10,450 ft · first map in progress'))),
+        h('div', { class: 'location-card glass' }, icon('flag', 'icon sm'), h('span', {}, h('b', {}, 'Teton Village, Wyoming'), h('small', {}, 'Summit 10,450 ft · 10 areas to explore'))),
       ),
       h('nav', { class: 'tiles', 'aria-label': 'Main menu' }, tileEls),
     ),

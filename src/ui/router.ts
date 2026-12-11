@@ -1,4 +1,4 @@
-export type ScreenName = 'menu' | 'discipline' | 'gear' | 'rider' | 'settings' | 'world';
+export type ScreenName = 'menu' | 'discipline' | 'gear' | 'rider' | 'settings' | 'map' | 'world';
 
 export interface Screen {
   el: HTMLElement;

@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { brandById } from '../data/brands';
+import { Rider } from '../scene/rider';
+import { drop, type DropSpot } from '../state/drop';
 import { profile } from '../state/profile';
 import { settings } from '../state/settings';
 import { h, icon } from '../ui/dom';
@@ -38,11 +40,14 @@ type LiftsModule = {
 };
 const liftModules = import.meta.glob<LiftsModule>('../lifts/index.js');
 
-const ZONES = [
-  { title: 'Rendezvous Bowl', subtitle: 'Jackson Hole · Summit 10,450 ft', scene: 'goldenHour' as const, seed: 44 },
-  { title: 'Cody Bowl', subtitle: 'Jackson Hole · Backside', scene: 'bluebird' as const, seed: 12 },
-  { title: 'The Hobacks', subtitle: 'Jackson Hole · Lower mountain', scene: 'whiteout' as const, seed: 27 },
-];
+/** Loading-screen art per difficulty, so the hand-off matches the line you picked. */
+const LOAD_ART = {
+  green: { scene: 'bluebird', seed: 12 },
+  blue: { scene: 'bluebird', seed: 31 },
+  black: { scene: 'goldenHour', seed: 44 },
+  'double-black': { scene: 'dusk', seed: 19 },
+  expert: { scene: 'alpenglow', seed: 7 },
+} as const;
 
 export function worldScreen(router: Router): Screen {
   const el = h('div', { class: 'world' });
@@ -52,16 +57,17 @@ export function worldScreen(router: Router): Screen {
   const exit = () => router.go('menu');
 
   const enter = async () => {
-    const zone = ZONES[Math.floor(Math.random() * ZONES.length)];
+    const spot = drop.get();
+    const art = LOAD_ART[(spot?.difficulty as keyof typeof LOAD_ART) ?? 'black'] ?? LOAD_ART.black;
     const loader = Object.values(mapModules)[0];
     let ready: (() => void) | null = null;
 
     await showLoading({
       kicker: 'Dropping in',
-      title: zone.title,
-      subtitle: zone.subtitle,
-      scene: zone.scene,
-      seed: zone.seed,
+      title: spot?.run ?? 'Rendezvous Mountain',
+      subtitle: spot ? `${spot.zoneName} · Jackson Hole` : 'Jackson Hole · Summit 10,450 ft',
+      scene: art.scene,
+      seed: art.seed,
       minMs: 2600,
       task: async (progress) => {
         if (!loader) {
@@ -97,7 +103,7 @@ export function worldScreen(router: Router): Screen {
           lifts = lm.createLifts({ scene, renderer, map, quality: quality === 'ultra' ? 'high' : quality });
         }
         progress(1);
-        ready = () => mountMap(renderer, scene, camera, map, lifts);
+        ready = () => mountMap(renderer, scene, camera, map, lifts, spot);
       },
     });
 
@@ -107,12 +113,15 @@ export function worldScreen(router: Router): Screen {
 
   const hud = () => {
     const p = profile.get();
+    const spot = drop.get();
     const gear = p.gear[p.discipline];
     return h(
       'div',
       { class: 'world-hud' },
       button('ghost', 'Menu', exit, { icon: 'back', sfx: 'back' }),
+      button('ghost', 'Map', () => router.go('map'), { icon: 'map', sfx: 'back' }),
       h('span', { class: 'hud-chip glass' }, icon(p.discipline === 'ski' ? 'ski' : 'board', 'icon sm'), `${p.name || 'Rider'} · ${brandById(gear.brand)[p.discipline].name}`),
+      spot && h('span', { class: 'hud-chip glass' }, icon('flag', 'icon sm'), spot.run),
     );
   };
 
@@ -131,11 +140,22 @@ export function worldScreen(router: Router): Screen {
     );
   };
 
-  const mountMap = (renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, map: MapHandle, lifts: LiftsHandle | null = null) => {
+  const mountMap = (renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, map: MapHandle, lifts: LiftsHandle | null = null, spot: DropSpot | null = null) => {
     el.replaceChildren(renderer.domElement, hud());
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
-    if (map.spawn) {
+    let rider: { group: THREE.Group; dispose(): void } | null = null;
+    if (spot) {
+      // stand the rider at the top of the chosen line, facing down it, camera just behind
+      rider = placeRider(scene, map, spot);
+      const [dx, dz] = spot.dir;
+      const at = rider.group.position;
+      const cam = new THREE.Vector3(at.x - dx * 6.5, 0, at.z - dz * 6.5);
+      cam.y = Math.max(at.y + 3, map.getHeightAt(cam.x, cam.z) + 1.8);
+      camera.position.copy(cam);
+      controls.target.set(at.x + dx * 2, at.y + 0.9, at.z + dz * 2);
+      controls.minDistance = 2.5;
+    } else if (map.spawn) {
       camera.position.copy(map.spawn.position);
       controls.target.copy(map.spawn.lookAt ?? map.spawn.position.clone().add(new THREE.Vector3(0, -50, -200)));
     } else {
@@ -164,6 +184,7 @@ export function worldScreen(router: Router): Screen {
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', fit);
       controls.dispose();
+      rider?.dispose();
       lifts?.dispose();
       map.dispose();
       renderer.dispose();
@@ -176,5 +197,31 @@ export function worldScreen(router: Router): Screen {
     enter: () => void enter(),
     leave: () => cleanup(),
     back: exit,
+  };
+}
+
+/** The configured rider, standing at the drop point and leaning a little into the slope. */
+function placeRider(scene: THREE.Scene, map: MapHandle, spot: DropSpot) {
+  const rider = new Rider();
+  rider.build(profile.get());
+  const [x, z] = spot.start;
+  const [dx, dz] = spot.dir;
+  const y = map.getHeightAt(x, z);
+  const e = 1.5;
+  const n = new THREE.Vector3(map.getHeightAt(x - e, z) - map.getHeightAt(x + e, z), 2 * e, map.getHeightAt(x, z - e) - map.getHeightAt(x, z + e)).normalize();
+  const up = new THREE.Vector3(0, 1, 0);
+  const tilt = new THREE.Quaternion().setFromUnitVectors(up, n);
+  const lean = new THREE.Quaternion().slerp(tilt, 0.5);
+  const yaw = new THREE.Quaternion().setFromAxisAngle(up, Math.atan2(dx, dz));
+  rider.group.quaternion.copy(lean).multiply(yaw);
+  rider.group.position.set(x, y, z);
+  rider.group.traverse((o) => (o.castShadow = true));
+  scene.add(rider.group);
+  return {
+    group: rider.group,
+    dispose: () => {
+      scene.remove(rider.group);
+      rider.dispose();
+    },
   };
 }

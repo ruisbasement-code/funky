@@ -124,13 +124,9 @@ export function riderScreen(router: Router, params: FlowParams): Screen {
     focus: 'upper',
     body,
     prev: back,
-    next: () => (params.flow ? dropIn(router) : router.go('menu')),
-    nextLabel: params.flow ? 'Drop in' : 'Done',
+    next: () => (params.flow ? router.go('map', { flow: true }) : router.go('menu')),
+    nextLabel: params.flow ? 'Pick a spot' : 'Done',
     extraActions: [button('secondary', 'Shuffle', randomize, { icon: 'dice' }), button('ghost', 'Reset', reset, { icon: 'reset', sfx: 'back' })],
   });
   return { el: layout.el, enter: layout.enter, back };
-}
-
-export function dropIn(router: Router) {
-  router.go('world');
 }
