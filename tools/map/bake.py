@@ -1,9 +1,11 @@
 import math, os, json, subprocess, numpy as np
 from PIL import Image
 from scipy.ndimage import gaussian_filter, zoom, map_coordinates
-OUT="/home/claude/game/public/map"
+HERE=os.path.dirname(os.path.abspath(__file__))
+WORK=os.environ.get("JH_WORK",os.path.join(HERE,".work")); os.makedirs(os.path.join(WORK,"tiles12"),exist_ok=True)
+OUT=os.path.join(HERE,"..","..","public","map")
 S,N,W,E=43.576,43.608,-110.892,-110.840
-H=np.load("/home/claude/jh/h_raw.npy")
+H=np.load(os.path.join(WORK,"h_raw.npy"))
 rows,cols=H.shape
 mpp_x=( (E-W)/360*40075016.7*math.cos(math.radians((S+N)/2)) )/cols
 mpp_y=((N-S)/360*40007863)/rows
@@ -13,11 +15,11 @@ h1=gaussian_filter(H,2.0); h3=gaussian_filter(H,3.5)
 gy,gx=np.gradient(h3,mpp_y,mpp_x); slope=np.degrees(np.arctan(np.hypot(gx,gy)))
 w=np.clip((slope-30)/20,0,1)  # steep -> keep detail
 h=h3*(1-w)+h1*w
-np.save("/home/claude/jh/h_smooth.npy",h)
+np.save(os.path.join(WORK,"h_smooth.npy"),h)
 import importlib.util
 _spec=importlib.util.spec_from_file_location("features",os.path.join(os.path.dirname(os.path.abspath(__file__)),"features.py"))
 FEAT=importlib.util.module_from_spec(_spec); _spec.loader.exec_module(FEAT)
-h,FM,FEATS=FEAT.build(h)
+h,FM,FEATS,FX=FEAT.build(h)
 gy,gx=np.gradient(h,mpp_y,mpp_x)
 slope=np.degrees(np.arctan(np.hypot(gx,gy)))
 # world: x east, z south, y up. gy is d/drow (south) 
@@ -84,7 +86,7 @@ big=[]
 for y in TY:
     r=[]
     for xx in TX:
-        p=f"/home/claude/tiles12/{xx}_{y}.png"
+        p=os.path.join(WORK,"tiles12",f"{xx}_{y}.png")
         if not os.path.exists(p): subprocess.run(["curl","-s","-o",p,f"https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{Z}/{xx}/{y}.png"],check=True)
         a=np.asarray(Image.open(p).convert("RGB")).astype(np.float64); r.append(a[...,0]*256+a[...,1]+a[...,2]/256-32768)
     big.append(np.hstack(r))
@@ -109,15 +111,17 @@ features=[]
 for f in FEATS:
     lx,lz=px2xz(*f["label"])
     features.append({**f,"label":[round(lx,1),round(lz,1)],"path":[[round(a,1) for a in px2xz(*q)] for q in f["path"]]})
-tx,tz=px2xz(*FEAT.ANCHORS["tram_top"])
+tx,tz=px2xz(*FX["anchors"]["tram_top"])
 L=[{"name":"Tram Top · Corbet's Cabin","x":round(tx,1),"z":round(tz,1),"type":"summit","conf":"high"}]
 for f in features:
-    if f["type"]!="lift line": L.append({"name":f["name"],"x":f["label"][0],"z":f["label"][1],"type":f["type"],"difficulty":f["difficulty"],"conf":f["conf"]})
-anch={k:[round(a,1) for a in px2xz(*v)] for k,v in FEAT.ANCHORS.items()}
-json.dump({"anchors":anch,"features":features},open(f"{OUT}/features.json","w"))
+    if f["type"]!="lift line" and f["name"] and not f.get("minor"): L.append({"name":f["name"],"x":f["label"][0],"z":f["label"][1],"type":f["type"],"difficulty":f["difficulty"],"conf":f["conf"]})
+anch={k:[round(a,1) for a in px2xz(*v)] for k,v in FX["anchors"].items()}
+P=lambda q:[round(a,1) for a in px2xz(*q)]
+lifts={k:{**v,"bottom":P(v["bottom"]),"top":P(v["top"]),"pylons":[P(q) for q in v["pylons"]]} for k,v in FX["lifts"].items()}
+json.dump({"source":"OpenStreetMap (© OpenStreetMap contributors, ODbL) fitted to the DEM","anchors":anch,"lifts":lifts,"features":features},open(f"{OUT}/features.json","w"))
 meta={"width":cols,"height":rows,"sizeX":Wm,"sizeZ":Hm,"hmin":hmin,"hmax":hmax,
       "bbox":{"south":S,"north":N,"west":W,"east":E},
       "far":{"res":FR,"size":2*R,"hmin":fmin,"hmax":fmax},
-      "landmarks":L,"source":"AWS Terrain Tiles (Terrarium; USGS 3DEP in the US), zoom 15 / 12"}
+      "landmarks":L,"source":"AWS Terrain Tiles (Terrarium; USGS 3DEP in the US), zoom 15 / 12; runs and lifts: OpenStreetMap (© OpenStreetMap contributors, ODbL)"}
 json.dump(meta,open(f"{OUT}/meta.json","w"),indent=1)
 print(json.dumps(meta)[:400])

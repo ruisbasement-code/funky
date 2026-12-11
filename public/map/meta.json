@@ -20,138 +20,898 @@
  "landmarks": [
   {
    "name": "Tram Top \u00b7 Corbet's Cabin",
-   "x": -392.9,
-   "z": -583.5,
+   "x": -350.8,
+   "z": -573.2,
    "type": "summit",
    "conf": "high"
   },
   {
    "name": "Corbet's Couloir",
-   "x": -195.4,
-   "z": -475.5,
+   "x": -207.9,
+   "z": -433.8,
    "type": "couloir",
    "difficulty": "expert",
    "conf": "high"
   },
   {
    "name": "S&S Couloir",
-   "x": -195.4,
-   "z": -429.6,
+   "x": -157.8,
+   "z": -408.6,
    "type": "couloir",
    "difficulty": "expert",
-   "conf": "medium"
+   "conf": "high"
   },
   {
-   "name": "Tower 3 Chute",
-   "x": 600.9,
-   "z": -344.1,
+   "name": "Alta Chute 1",
+   "x": 315.0,
+   "z": 29.6,
    "type": "chute",
    "difficulty": "double-black",
-   "conf": "medium"
+   "conf": "high"
+  },
+  {
+   "name": "Alta Chute 2",
+   "x": 430.5,
+   "z": 111.6,
+   "type": "chute",
+   "difficulty": "double-black",
+   "conf": "high"
+  },
+  {
+   "name": "Alta Chute 3",
+   "x": 552.2,
+   "z": 186.9,
+   "type": "chute",
+   "difficulty": "black",
+   "conf": "high"
+  },
+  {
+   "name": "Central Chute",
+   "x": -419.6,
+   "z": -13.0,
+   "type": "chute",
+   "difficulty": "double-black",
+   "conf": "high"
   },
   {
    "name": "Expert Chutes",
-   "x": 186.6,
-   "z": -483.6,
+   "x": 382.6,
+   "z": -342.0,
    "type": "chute",
-   "difficulty": "expert",
-   "conf": "low"
+   "difficulty": "double-black",
+   "conf": "high"
   },
   {
-   "name": "Rendezvous Trail",
-   "x": 192.1,
-   "z": -107.0,
-   "type": "run",
-   "difficulty": "blue",
-   "conf": "medium"
+   "name": "Limber Pine Chute",
+   "x": 1650.6,
+   "z": -1761.8,
+   "type": "chute",
+   "difficulty": "double-black",
+   "conf": "high"
   },
   {
-   "name": "Grand",
-   "x": 504.4,
-   "z": -79.4,
-   "type": "run",
-   "difficulty": "black",
-   "conf": "medium"
+   "name": "Pair-A-Chutes",
+   "x": 433.1,
+   "z": -978.6,
+   "type": "chute",
+   "difficulty": "double-black",
+   "conf": "high"
   },
   {
-   "name": "Bivouac",
-   "x": -60.6,
-   "z": 155.4,
-   "type": "run",
-   "difficulty": "black",
-   "conf": "low"
+   "name": "Tower Three Chute",
+   "x": 622.3,
+   "z": -281.7,
+   "type": "chute",
+   "difficulty": "double-black",
+   "conf": "high"
   },
   {
-   "name": "Hoback",
-   "x": 911.3,
-   "z": 572.2,
-   "type": "run",
-   "difficulty": "black",
-   "conf": "low"
-  },
-  {
-   "name": "South Pass Traverse",
-   "x": 1026.5,
-   "z": 231.7,
-   "type": "cat track",
-   "difficulty": "green",
-   "conf": "medium"
-  },
-  {
-   "name": "Tensleep Traverse",
-   "x": 98.7,
-   "z": -328.0,
-   "type": "cat track",
-   "difficulty": "green",
-   "conf": "medium"
-  },
-  {
-   "name": "Rendezvous Bowl",
-   "x": -244.1,
-   "z": -328.0,
+   "name": "Bernie's Bowl",
+   "x": 0.4,
+   "z": -44.2,
    "type": "bowl",
    "difficulty": "black",
    "conf": "high"
   },
   {
-   "name": "Tensleep Bowl",
-   "x": 67.5,
-   "z": -414.3,
-   "type": "bowl",
-   "difficulty": "double-black",
-   "conf": "medium"
-  },
-  {
-   "name": "Laramie Bowl",
-   "x": 597.2,
-   "z": -3.5,
+   "name": "Buffalo Bowl",
+   "x": 1570.2,
+   "z": 318.7,
    "type": "bowl",
    "difficulty": "black",
-   "conf": "medium"
+   "conf": "high"
   },
   {
    "name": "Cheyenne Bowl",
-   "x": 396.4,
-   "z": 431.6,
+   "x": -177.2,
+   "z": 8.5,
    "type": "bowl",
    "difficulty": "black",
-   "conf": "medium"
+   "conf": "high"
+  },
+  {
+   "name": "Cirque Bowl",
+   "x": 469.1,
+   "z": -835.7,
+   "type": "bowl",
+   "difficulty": "black",
+   "conf": "high"
+  },
+  {
+   "name": "Cody Bowl",
+   "x": -1934.1,
+   "z": 433.7,
+   "type": "bowl",
+   "difficulty": "double-black",
+   "conf": "high"
+  },
+  {
+   "name": "Dayton Bowl",
+   "x": 1753.1,
+   "z": -1733.3,
+   "type": "bowl",
+   "difficulty": "double-black",
+   "conf": "high"
+  },
+  {
+   "name": "Lander Bowl",
+   "x": 1440.0,
+   "z": 64.6,
+   "type": "bowl",
+   "difficulty": "blue",
+   "conf": "high"
+  },
+  {
+   "name": "Laramie Bowl",
+   "x": 304.7,
+   "z": -243.2,
+   "type": "bowl",
+   "difficulty": "black",
+   "conf": "high"
+  },
+  {
+   "name": "Rawlins Bowl",
+   "x": 1294.8,
+   "z": 465.1,
+   "type": "bowl",
+   "difficulty": "black",
+   "conf": "high"
+  },
+  {
+   "name": "Rendezvous Bowl",
+   "x": -724.3,
+   "z": -112.7,
+   "type": "bowl",
+   "difficulty": "black",
+   "conf": "high"
   },
   {
    "name": "Riverton Bowl",
-   "x": 1019.6,
-   "z": -155.4,
+   "x": 1132.6,
+   "z": -119.0,
    "type": "bowl",
    "difficulty": "black",
-   "conf": "medium"
+   "conf": "high"
+  },
+  {
+   "name": "Rock Springs Bowl",
+   "x": -764.6,
+   "z": 496.5,
+   "type": "bowl",
+   "difficulty": "double-black",
+   "conf": "high"
+  },
+  {
+   "name": "Sheridan Bowl",
+   "x": 1733.5,
+   "z": -1609.6,
+   "type": "bowl",
+   "difficulty": "double-black",
+   "conf": "high"
+  },
+  {
+   "name": "Tensleep Bowl",
+   "x": 19.2,
+   "z": -456.0,
+   "type": "bowl",
+   "difficulty": "black",
+   "conf": "high"
+  },
+  {
+   "name": "Amphitheater",
+   "x": 938.2,
+   "z": -489.1,
+   "type": "run",
+   "difficulty": "blue",
+   "conf": "high"
+  },
+  {
+   "name": "Avalanche",
+   "x": 1662.0,
+   "z": -478.5,
+   "type": "run",
+   "difficulty": "black",
+   "conf": "high"
+  },
+  {
+   "name": "Beartooth",
+   "x": 957.6,
+   "z": -1246.8,
+   "type": "run",
+   "difficulty": "double-black",
+   "conf": "high"
+  },
+  {
+   "name": "Bird In The Hand",
+   "x": 165.2,
+   "z": 60.5,
+   "type": "run",
+   "difficulty": "black",
+   "conf": "high"
+  },
+  {
+   "name": "Bivouac",
+   "x": -139.2,
+   "z": 330.5,
+   "type": "run",
+   "difficulty": "black",
+   "conf": "high"
+  },
+  {
+   "name": "Blacktail",
+   "x": 1990.1,
+   "z": -661.5,
+   "type": "run",
+   "difficulty": "blue",
+   "conf": "high"
+  },
+  {
+   "name": "Broadway",
+   "x": 326.7,
+   "z": -792.7,
+   "type": "run",
+   "difficulty": "black",
+   "conf": "high"
+  },
+  {
+   "name": "Camp Ground",
+   "x": 1503.9,
+   "z": -1076.6,
+   "type": "run",
+   "difficulty": "blue",
+   "conf": "high"
+  },
+  {
+   "name": "Cascade",
+   "x": 1093.6,
+   "z": -736.2,
+   "type": "run",
+   "difficulty": "black",
+   "conf": "high"
+  },
+  {
+   "name": "Cheyenne Gully",
+   "x": 706.8,
+   "z": 483.6,
+   "type": "run",
+   "difficulty": "black",
+   "conf": "high"
   },
   {
    "name": "Cirque",
-   "x": 569.5,
-   "z": -638.7,
-   "type": "bowl",
+   "x": 200.3,
+   "z": -858.6,
+   "type": "run",
    "difficulty": "black",
-   "conf": "low"
+   "conf": "high"
+  },
+  {
+   "name": "Cirque Gully",
+   "x": 537.4,
+   "z": -704.0,
+   "type": "run",
+   "difficulty": "blue",
+   "conf": "high"
+  },
+  {
+   "name": "Coombs",
+   "x": 691.2,
+   "z": -1037.5,
+   "type": "run",
+   "difficulty": "black",
+   "conf": "high"
+  },
+  {
+   "name": "Croaky Point",
+   "x": 1592.9,
+   "z": -929.7,
+   "type": "run",
+   "difficulty": "blue",
+   "conf": "high"
+  },
+  {
+   "name": "Dicks Ditch",
+   "x": 1580.3,
+   "z": -286.9,
+   "type": "run",
+   "difficulty": "black",
+   "conf": "high"
+  },
+  {
+   "name": "Dog Face",
+   "x": -21.3,
+   "z": -190.1,
+   "type": "run",
+   "difficulty": "black",
+   "conf": "high"
+  },
+  {
+   "name": "Downhill",
+   "x": 214.4,
+   "z": -785.0,
+   "type": "run",
+   "difficulty": "black",
+   "conf": "high"
+  },
+  {
+   "name": "Elk Alley",
+   "x": 1780.0,
+   "z": 151.4,
+   "type": "run",
+   "difficulty": "black",
+   "conf": "high"
+  },
+  {
+   "name": "F.I.S. Cut",
+   "x": 2047.5,
+   "z": -58.1,
+   "type": "run",
+   "difficulty": "blue",
+   "conf": "high"
+  },
+  {
+   "name": "Flip Point",
+   "x": 388.6,
+   "z": -95.4,
+   "type": "run",
+   "difficulty": "black",
+   "conf": "high"
+  },
+  {
+   "name": "Four Shadows",
+   "x": -2003.2,
+   "z": 554.2,
+   "type": "run",
+   "difficulty": "double-black",
+   "conf": "high"
+  },
+  {
+   "name": "Fremont",
+   "x": 1202.4,
+   "z": -1610.3,
+   "type": "run",
+   "difficulty": "double-black",
+   "conf": "high"
+  },
+  {
+   "name": "Gannett",
+   "x": 1023.7,
+   "z": -133.5,
+   "type": "run",
+   "difficulty": "blue",
+   "conf": "high"
+  },
+  {
+   "name": "Grand",
+   "x": 662.4,
+   "z": -277.4,
+   "type": "run",
+   "difficulty": "blue",
+   "conf": "high"
+  },
+  {
+   "name": "Greybull",
+   "x": 1052.0,
+   "z": -1351.4,
+   "type": "run",
+   "difficulty": "double-black",
+   "conf": "high"
+  },
+  {
+   "name": "Gros Ventre",
+   "x": 1318.5,
+   "z": -697.5,
+   "type": "run",
+   "difficulty": "blue",
+   "conf": "high"
+  },
+  {
+   "name": "Hanging Rock",
+   "x": -179.9,
+   "z": -180.3,
+   "type": "run",
+   "difficulty": "blue",
+   "conf": "high"
+  },
+  {
+   "name": "Hoops Gap",
+   "x": 856.7,
+   "z": -291.3,
+   "type": "run",
+   "difficulty": "double-black",
+   "conf": "high"
+  },
+  {
+   "name": "Jerry's Way",
+   "x": 509.8,
+   "z": -610.1,
+   "type": "run",
+   "difficulty": "blue",
+   "conf": "high"
+  },
+  {
+   "name": "Kemmerer (Upper)",
+   "x": 1977.5,
+   "z": -1666.7,
+   "type": "run",
+   "difficulty": "black",
+   "conf": "high"
+  },
+  {
+   "name": "Laramie",
+   "x": 505.9,
+   "z": -88.2,
+   "type": "run",
+   "difficulty": "blue",
+   "conf": "high"
+  },
+  {
+   "name": "Liar's Slide",
+   "x": 1456.7,
+   "z": -1407.8,
+   "type": "run",
+   "difficulty": "double-black",
+   "conf": "high"
+  },
+  {
+   "name": "Lower Sublette Ridge",
+   "x": 1138.9,
+   "z": 538.2,
+   "type": "run",
+   "difficulty": "black",
+   "conf": "high"
+  },
+  {
+   "name": "Lower Sundance",
+   "x": 2011.1,
+   "z": -393.7,
+   "type": "run",
+   "difficulty": "blue",
+   "conf": "high"
+  },
+  {
+   "name": "Middle Hoback",
+   "x": 585.9,
+   "z": 885.3,
+   "type": "run",
+   "difficulty": "black",
+   "conf": "high"
+  },
+  {
+   "name": "Moccasin",
+   "x": 1107.6,
+   "z": -1459.5,
+   "type": "run",
+   "difficulty": "double-black",
+   "conf": "high"
+  },
+  {
+   "name": "No Shadows",
+   "x": -2035.2,
+   "z": 443.0,
+   "type": "run",
+   "difficulty": "double-black",
+   "conf": "high"
+  },
+  {
+   "name": "North Colter Ridge",
+   "x": 1618.9,
+   "z": 213.1,
+   "type": "run",
+   "difficulty": "black",
+   "conf": "high"
+  },
+  {
+   "name": "North Hoback",
+   "x": 705.6,
+   "z": 682.9,
+   "type": "run",
+   "difficulty": "black",
+   "conf": "high"
+  },
+  {
+   "name": "Paint Brush",
+   "x": 625.0,
+   "z": -513.0,
+   "type": "run",
+   "difficulty": "double-black",
+   "conf": "high"
+  },
+  {
+   "name": "Pepi's Run",
+   "x": 419.1,
+   "z": 106.2,
+   "type": "run",
+   "difficulty": "black",
+   "conf": "high"
+  },
+  {
+   "name": "Powder 8",
+   "x": -1710.6,
+   "z": 783.3,
+   "type": "run",
+   "difficulty": "double-black",
+   "conf": "high"
+  },
+  {
+   "name": "Pucker Face",
+   "x": -1895.7,
+   "z": 258.1,
+   "type": "run",
+   "difficulty": "double-black",
+   "conf": "high"
+  },
+  {
+   "name": "Ranger",
+   "x": 1199.2,
+   "z": -875.9,
+   "type": "run",
+   "difficulty": "black",
+   "conf": "high"
+  },
+  {
+   "name": "Rendezvous Trail",
+   "x": -114.4,
+   "z": 425.7,
+   "type": "run",
+   "difficulty": "blue",
+   "conf": "high"
+  },
+  {
+   "name": "Shot 7",
+   "x": 1586.5,
+   "z": -1624.3,
+   "type": "run",
+   "difficulty": "double-black",
+   "conf": "high"
+  },
+  {
+   "name": "Shot 8",
+   "x": 1511.6,
+   "z": -1607.8,
+   "type": "run",
+   "difficulty": "double-black",
+   "conf": "high"
+  },
+  {
+   "name": "Shot 9",
+   "x": 1438.9,
+   "z": -1513.5,
+   "type": "run",
+   "difficulty": "double-black",
+   "conf": "high"
+  },
+  {
+   "name": "Slalom",
+   "x": 1926.5,
+   "z": -210.8,
+   "type": "run",
+   "difficulty": "blue",
+   "conf": "high"
+  },
+  {
+   "name": "Sleeping Indian",
+   "x": 1889.4,
+   "z": -1157.9,
+   "type": "run",
+   "difficulty": "blue",
+   "conf": "high"
+  },
+  {
+   "name": "Snag Tree",
+   "x": 386.3,
+   "z": -901.0,
+   "type": "run",
+   "difficulty": "black",
+   "conf": "high"
+  },
+  {
+   "name": "South Colter Ridge",
+   "x": 1399.2,
+   "z": 338.1,
+   "type": "run",
+   "difficulty": "black",
+   "conf": "high"
+  },
+  {
+   "name": "South Hoback",
+   "x": 493.4,
+   "z": 973.9,
+   "type": "run",
+   "difficulty": "black",
+   "conf": "high"
+  },
+  {
+   "name": "Split Rock",
+   "x": 301.1,
+   "z": 66.6,
+   "type": "run",
+   "difficulty": "black",
+   "conf": "high"
+  },
+  {
+   "name": "Sundance",
+   "x": 1598.9,
+   "z": -758.6,
+   "type": "run",
+   "difficulty": "blue",
+   "conf": "high"
+  },
+  {
+   "name": "Sundog",
+   "x": 1783.6,
+   "z": -1092.1,
+   "type": "run",
+   "difficulty": "blue",
+   "conf": "high"
+  },
+  {
+   "name": "Surprise",
+   "x": 1714.8,
+   "z": -828.2,
+   "type": "run",
+   "difficulty": "black",
+   "conf": "high"
+  },
+  {
+   "name": "Tensleep",
+   "x": 78.9,
+   "z": -355.6,
+   "type": "run",
+   "difficulty": "black",
+   "conf": "high"
+  },
+  {
+   "name": "The Stash",
+   "x": 1516.1,
+   "z": -1123.3,
+   "type": "run",
+   "difficulty": "blue",
+   "conf": "high"
+  },
+  {
+   "name": "Thunder",
+   "x": 978.9,
+   "z": -221.1,
+   "type": "run",
+   "difficulty": "black",
+   "conf": "high"
+  },
+  {
+   "name": "Tram Line",
+   "x": 1586.0,
+   "z": 0.9,
+   "type": "run",
+   "difficulty": "blue",
+   "conf": "high"
+  },
+  {
+   "name": "Two In The Bush (Table Rock)",
+   "x": 205.8,
+   "z": 103.5,
+   "type": "run",
+   "difficulty": "black",
+   "conf": "high"
+  },
+  {
+   "name": "Upper Sundance",
+   "x": 1144.5,
+   "z": -974.6,
+   "type": "run",
+   "difficulty": "blue",
+   "conf": "high"
+  },
+  {
+   "name": "Wally World",
+   "x": -265.7,
+   "z": 232.1,
+   "type": "run",
+   "difficulty": "black",
+   "conf": "high"
+  },
+  {
+   "name": "Wide Open",
+   "x": 1906.1,
+   "z": -1552.2,
+   "type": "run",
+   "difficulty": "blue",
+   "conf": "high"
+  },
+  {
+   "name": "Moran Woods",
+   "x": 2029.2,
+   "z": -1354.6,
+   "type": "glade",
+   "difficulty": "black",
+   "conf": "high"
+  },
+  {
+   "name": "Woolsey Woods",
+   "x": 1335.8,
+   "z": -1059.8,
+   "type": "glade",
+   "difficulty": "black",
+   "conf": "high"
+  },
+  {
+   "name": "Amphitheater Traverse",
+   "x": 1516.4,
+   "z": -1243.2,
+   "type": "cat track",
+   "difficulty": "blue",
+   "conf": "high"
+  },
+  {
+   "name": "Casper Traverse",
+   "x": 1242.7,
+   "z": -1112.8,
+   "type": "cat track",
+   "difficulty": "black",
+   "conf": "high"
+  },
+  {
+   "name": "Cody Bowl Traverse",
+   "x": -1649.2,
+   "z": -93.6,
+   "type": "cat track",
+   "difficulty": "double-black",
+   "conf": "high"
+  },
+  {
+   "name": "East Ridge Traverse",
+   "x": -216.9,
+   "z": -459.2,
+   "type": "cat track",
+   "difficulty": "double-black",
+   "conf": "high"
+  },
+  {
+   "name": "Easy Does It",
+   "x": 1657.9,
+   "z": -1072.5,
+   "type": "cat track",
+   "difficulty": "blue",
+   "conf": "high"
+  },
+  {
+   "name": "Grand Traverse",
+   "x": 568.5,
+   "z": -224.3,
+   "type": "cat track",
+   "difficulty": "blue",
+   "conf": "high"
+  },
+  {
+   "name": "Headwall Traverse",
+   "x": 901.5,
+   "z": -1387.9,
+   "type": "cat track",
+   "difficulty": "black",
+   "conf": "high"
+  },
+  {
+   "name": "Horn's Hole Traverse",
+   "x": 457.0,
+   "z": -530.0,
+   "type": "cat track",
+   "difficulty": "blue",
+   "conf": "high"
+  },
+  {
+   "name": "Laramie Traverse",
+   "x": -102.1,
+   "z": -84.4,
+   "type": "cat track",
+   "difficulty": "blue",
+   "conf": "high"
+  },
+  {
+   "name": "Lupine Way",
+   "x": 964.1,
+   "z": -882.4,
+   "type": "cat track",
+   "difficulty": "blue",
+   "conf": "high"
+  },
+  {
+   "name": "Moran Traverse",
+   "x": 1804.9,
+   "z": -1294.3,
+   "type": "cat track",
+   "difficulty": "blue",
+   "conf": "high"
+  },
+  {
+   "name": "Nez Perce Traverse",
+   "x": 1052.6,
+   "z": -663.4,
+   "type": "cat track",
+   "difficulty": "blue",
+   "conf": "high"
+  },
+  {
+   "name": "No-Name Traverse",
+   "x": -1648.0,
+   "z": 902.6,
+   "type": "cat track",
+   "difficulty": "double-black",
+   "conf": "high"
+  },
+  {
+   "name": "Rock Springs Lower Traverse",
+   "x": -825.6,
+   "z": 447.7,
+   "type": "cat track",
+   "difficulty": "double-black",
+   "conf": "high"
+  },
+  {
+   "name": "Rock Springs Upper Traverse",
+   "x": -896.7,
+   "z": -226.0,
+   "type": "cat track",
+   "difficulty": "double-black",
+   "conf": "high"
+  },
+  {
+   "name": "S & S Couloir Approach",
+   "x": -195.0,
+   "z": -425.7,
+   "type": "cat track",
+   "difficulty": "expert",
+   "conf": "high"
+  },
+  {
+   "name": "South Pass Traverse",
+   "x": 1383.6,
+   "z": -16.9,
+   "type": "cat track",
+   "difficulty": "blue",
+   "conf": "high"
+  },
+  {
+   "name": "Teton Traverse",
+   "x": 1452.1,
+   "z": -500.6,
+   "type": "cat track",
+   "difficulty": "blue",
+   "conf": "high"
+  },
+  {
+   "name": "Union Pass Traverse",
+   "x": 1416.5,
+   "z": 1132.0,
+   "type": "cat track",
+   "difficulty": "blue",
+   "conf": "high"
+  },
+  {
+   "name": "Way Home",
+   "x": 2000.0,
+   "z": 504.3,
+   "type": "cat track",
+   "difficulty": "blue",
+   "conf": "high"
   },
   {
    "name": "Granite Canyon Gate",
@@ -163,12 +923,12 @@
   },
   {
    "name": "Rock Springs Gate",
-   "x": -347.9,
-   "z": -127.7,
+   "x": -746.6,
+   "z": -287.8,
    "type": "gate",
    "difficulty": null,
    "conf": "medium"
   }
  ],
- "source": "AWS Terrain Tiles (Terrarium; USGS 3DEP in the US), zoom 15 / 12"
+ "source": "AWS Terrain Tiles (Terrarium; USGS 3DEP in the US), zoom 15 / 12; runs and lifts: OpenStreetMap (\u00a9 OpenStreetMap contributors, ODbL)"
 }

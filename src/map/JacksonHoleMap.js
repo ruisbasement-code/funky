@@ -251,5 +251,7 @@ export async function createJacksonHoleMap({
   const spawnLook = new THREE.Vector3(t0.x, 0, t0.z); spawnLook.y = getHeightAt(spawnLook.x, spawnLook.z);
   const spawn = { position: spawnPos, lookAt: spawnLook };
 
-  return { group, sun, sky, sunDir, meta, landmarks, features, anchors, spawn, getHeightAt, update, dispose };
+  // lift stations and towers from OpenStreetMap (world x/z), read by src/lifts
+  const liftLines = featureData.lifts || {};
+  return { group, sun, sky, sunDir, meta, landmarks, features, anchors, liftLines, spawn, getHeightAt, update, dispose };
 }

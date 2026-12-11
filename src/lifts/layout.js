@@ -53,7 +53,50 @@ export function layoutLift(def, getHeightAt) {
     return [lo, hi];
   };
   const sup = [{ s: 0, y: yB, station: true }];
-  for (let guard = 0; guard < 200; guard++) {
+  // surveyed tower positions (OpenStreetMap pylons, world x/z): keep them, solve only the heights
+  // OSM sometimes tags parts of a terminal as pylons, or misses towers: drop the ones crowding a
+  // station or another tower, and fill spans the lift could not make with evenly spaced towers
+  const fixed = [];
+  const nearStation = kind === 'chair' ? 20 : kind === 'gondola' ? 30 : 40, minGap = kind === 'tram' ? 100 : 25;
+  for (const s of (def.pylons || []).map(([x, z]) => (x - B.x) * d.x + (z - B.y) * d.z).sort((a, b) => a - b)) {
+    if (s < nearStation || s > L - nearStation) continue;
+    if (fixed.length && s - fixed[fixed.length - 1] < minGap) continue;
+    fixed.push(s);
+  }
+  if (fixed.length && kind !== 'tram') {
+    const ends = [0, ...fixed, L], filled = [];
+    for (let i = 0; i < ends.length - 1; i++) {
+      const n = Math.ceil((ends[i + 1] - ends[i]) / (P.maxSpan * 1.6));
+      for (let k = 1; k < n; k++) filled.push(ends[i] + ((ends[i + 1] - ends[i]) * k) / n);
+    }
+    fixed.push(...filled); fixed.sort((a, b) => a - b);
+  }
+  if (fixed.length) {
+    for (const s of fixed) sup.push({ s, y: corridor(s) + P.minH });
+    sup.push({ s: L, y: yT, station: true });
+    // raise towers until every span clears the snow by the required margin (stations stay put)
+    for (let it = 0; it < 80; it++) {
+      let changed = false;
+      for (let i = 0; i < sup.length - 1; i++) {
+        const a = sup[i], b = sup[i + 1];
+        let worst = 0, wu = 0.5;
+        for (let s = a.s + ds; s < b.s; s += ds) {
+          const v = req(s) - ropeY(a, b, s);
+          if (v > worst) { worst = v; wu = (s - a.s) / (b.s - a.s); }
+        }
+        if (worst < 0.05) continue;
+        const wa = a.station ? 0 : 1 - wu, wb = b.station ? 0 : wu, n2 = wa * wa + wb * wb;
+        if (n2 < 1e-4) continue;
+        a.y += (worst * wa) / n2 + (wa ? 0.02 : 0); b.y += (worst * wb) / n2 + (wb ? 0.02 : 0); changed = true;
+      }
+      if (!changed) break;
+    }
+    // keep towers within buildable heights (the tram's tower 1 is the real maximum, about 60 m)
+    const cap = kind === 'tram' ? P.maxH : P.maxH * 1.25;
+    for (const q of sup) if (!q.station) q.y = Math.min(q.y, corridor(q.s) + cap);
+    sup.pop();
+  }
+  for (let guard = 0; guard < 200 && !fixed.length; guard++) {
     const a = sup[sup.length - 1];
     if (a.s >= L - (P.keepOff ?? P.edge * 0.6) - 4) break;
     if (L - a.s <= P.maxSpan) { const [lo, hi] = spanWindow(a, L); if (yT >= lo - 0.01 && yT <= hi + 0.01) break; }

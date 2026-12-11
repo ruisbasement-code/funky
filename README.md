@@ -35,10 +35,10 @@ Jump straight to a screen while developing: `?screen=menu|discipline|gear|rider|
 ### Lifts
 
 - Line endpoints come from the map's shared anchors (`map.anchors`, baked in `public/map/features.json`), so tree corridors and lifts line up. Real specs (lengths, capacities, speeds, tower counts) are in `src/lifts/data.js`.
-- Towers are surveyed from the terrain at load time (`src/lifts/layout.js`): each span reaches as far as the rope can while clearing the snow, which gives the tram its real 5 towers. Reshaping the terrain moves towers automatically.
+- Stations and towers come from OpenStreetMap (`map.liftLines`, baked into `public/map/features.json`). At load time `src/lifts/layout.js` keeps those tower positions and only solves their heights so the rope clears the snow; OSM pylons that crowd a terminal are dropped and spans too long for a chair get extra towers. Without OSM data it falls back to surveying tower positions from the terrain.
 - Chairs and gondola cabins are instanced with a near/far LOD and slow down in detachable terminals. The tram runs its jig-back cycle with pendulum swing. Ropes are a custom shader that stays at least about 1 px wide at any distance.
 - Preview: `map.html` has lift viewpoints (press *Next viewpoint*). Add `&ts=10` to speed the lifts up.
 
 All brands (Northvane, Halcyon Supply, Kestrel Works, Glacio, Driftline, Talus & Co.) are fictional.
 
-Map data comes from public elevation data and OpenStreetMap (© OpenStreetMap contributors, ODbL). Scripts that rebuild the map assets live in `tools/map/`.
+Map data comes from public elevation data and OpenStreetMap (© OpenStreetMap contributors, ODbL). Scripts that rebuild the map assets live in `tools/map/`: `fetch.py` (elevation), `osm_fetch.py` (pistes and lifts into `tools/map/osm/jh_osm.json`), `bake.py` (fits runs, chutes, bowls, glades, traverses and lift lines onto the terrain through `features.py`), then `pack.py public/map/{height,trees,rocks,far}.bin`. Set `JH_WORK` for the scratch folder (default `tools/map/.work/`).

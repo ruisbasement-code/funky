@@ -76,7 +76,7 @@ setView(vi);
 // labels + trail-map overlay (runs, chutes, cat tracks, lift lines)
 const ICON = { green: '●', blue: '■', black: '◆', 'double-black': '◆◆', expert: '◆◆' };
 const ICOL = { green: '#2fbf4a', blue: '#2f7bff', black: '#fff', 'double-black': '#fff', expert: '#ff5a4f' };
-const labelItems = [map.landmarks[0], ...map.features.map((f) => ({
+const labelItems = [map.landmarks[0], ...map.features.filter((f) => !f.minor).map((f) => ({
   name: f.name, type: f.type, difficulty: f.difficulty, conf: f.conf,
   x: f.label[0], z: f.label[1], y: g(f.label[0], f.label[1]),
 }))];
