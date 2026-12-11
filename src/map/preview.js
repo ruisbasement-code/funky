@@ -62,6 +62,13 @@ const views = [
   views.push(['Lifts: Tram top & summit', ...station(LF.tram, 'top', 90, 50, 25, 8, 6)]);
   views.push(['Lifts: overview from the east', 2300, 900, 420, 700, -200, 50]);
 }
+// base area + lodges (OpenStreetMap buildings)
+views.push(['Village: Teton Village base area', 3330, 820, 70, 3060, 470, 5]);
+views.push(['Village: street by the tram dock', 3020, 590, 2.2, 3085, 470, 9]);
+views.push(['Village: aerial over the base and lower mountain', 3700, 1500, 420, 2600, 200, 0]);
+views.push(["Village: Corbet's Cabin at the tram top", -320, -500, 14, -385, -552, 3]);
+views.push(['Village: Gondola summit lodge', 1050, -990, 22, 960, -1065, 4]);
+views.push(['Village: Casper Restaurant', 2240, -520, 18, 2173, -582, 4]);
 if (params.get('cam')) views.push(['Custom', ...params.get('cam').split(',').map(Number)]);
 let vi = params.get('cam') ? views.length - 1 : Number(shot ?? 0) % views.length;
 const look = new THREE.Euler(0, 0, 0, 'YXZ');

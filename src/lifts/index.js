@@ -24,7 +24,8 @@ export function createLifts({ scene, renderer, map, quality = 'high', timeScale 
   // snow pads reuse the terrain's own material so they blend into the mountain seamlessly
   const terrainMat = map.group?.getObjectByName('terrain')?.material, farMat = map.group?.getObjectByName('tetonBackdrop')?.material;
   const meta = map.meta || {};
-  const inSection = (x, z) => !meta.sizeX || (Math.abs(x) < meta.sizeX / 2 - 30 && Math.abs(z) < meta.sizeZ / 2 - 30);
+  const gx0 = meta.x0 ?? -(meta.sizeX || 0) / 2, gz0 = meta.z0 ?? -(meta.sizeZ || 0) / 2; // grid corner (the grid is not centred on world 0,0)
+  const inSection = (x, z) => !meta.sizeX || (x > gx0 + 30 && x < gx0 + meta.sizeX - 30 && z > gz0 + 30 && z < gz0 + meta.sizeZ - 30);
   const seatMats = new Map();
   const seatOf = (c) => { if (!seatMats.has(c)) seatMats.set(c, createLiftMaterials(envRT.texture).seat(c)); return seatMats.get(c); };
   M.seat = seatOf;

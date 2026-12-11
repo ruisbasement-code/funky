@@ -17,7 +17,7 @@ OSM_FILE = os.path.join(HERE, 'osm', 'jh_osm.json')
 
 # DEM grid: the zoom-15 Terrarium mosaic cropped to this bbox (must match fetch.py)
 Z = 15
-S, N, W, E = 43.576, 43.608, -110.892, -110.840
+S, N, W, E = 43.576, 43.608, -110.892, -110.818
 
 
 def _tile(lat, lon):
@@ -172,7 +172,7 @@ def build(h):
     # couloirs and chutes first (they cut the terrain the others are measured on)
     CARVE = {"Corbet's Couloir": (10, 5.0, 4.0), 'S&S Couloir': (7, 4.0, 2.5)}
     for L in [l for l in lines if l['kind'] in ('couloir', 'chute')]:
-        width, depth, drop = CARVE.get(L['name'], (8 if L['kind'] == 'couloir' else 11, 3.0, 0.0))
+        width, depth, drop = CARVE.get(L['name'], (8 if L['kind'] == 'couloir' else 11, 2.0, 0.0))
         pts = L['dense']; m, d = poly_mask(h.shape, pts, width)
         ys, xs = np.where(m > 0)
         if len(xs):
@@ -187,7 +187,7 @@ def build(h):
             steep = np.clip((slope[ys, xs] - 28) / 10, 0, 1)
             hc[ys, xs] -= (depth * taper * steep + ent) * cross
         corridor[:] = np.maximum(corridor, m)
-        wb = np.clip(1 - np.abs(d - (width / 2 + 3)) / 4, 0, 1) * (d < width / 2 + 8) * np.clip((slope - 32) / 8, 0, 1)
+        wb = 0.75 * np.clip(1 - np.abs(d - (width / 2 + 3)) / 4, 0, 1) * (d < width / 2 + 8) * np.clip((slope - 38) / 8, 0, 1)  # rock walls only on real cliffs
         walls[:] = np.maximum(walls, wb)
 
     # groomed traverses: benched into the slope
