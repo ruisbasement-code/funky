@@ -10,3 +10,4 @@ __pycache__/
 *.pyc
 tools/map/cache/
 tools/map/raw/
+tools/map/.work/

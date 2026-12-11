@@ -7,10 +7,16 @@ export interface Landmark {
 
 export interface MapFeature {
   name: string;
-  type: 'run' | 'chute' | 'couloir' | 'bowl' | 'cat track' | 'lift line' | 'gate';
+  type: 'run' | 'chute' | 'couloir' | 'bowl' | 'glade' | 'cat track' | 'lift line' | 'gate';
   difficulty: Landmark['difficulty'];
-  /** how sure the placement is: high = researched coordinates, low = placed from descriptions */
+  /** how sure the placement is: high = OpenStreetMap geometry, medium/low = placed from descriptions */
   conf: 'high' | 'medium' | 'low';
+  /** OpenStreetMap way ids the line was built from */
+  osm?: number | number[];
+  /** ungroomed off-piste / backcountry line (OSM piste:grooming=backcountry, freeride, skitour) */
+  offPiste?: boolean;
+  /** extra segment of a name labelled elsewhere, or an unnamed piste: draw it, don't label it */
+  minor?: boolean;
   label: [number, number];
   path: THREE.Vector3[];
 }
@@ -35,6 +41,8 @@ export interface JacksonHoleMap {
   features: MapFeature[];
   /** key points: tram_top, corbets, ss, sublette_top/bottom, thunder_top/bottom, tram_base_dir (direction to Teton Village base, outside the section) */
   anchors: Record<string, THREE.Vector3>;
+  /** lift stations and towers from OpenStreetMap, world x/z metres, keyed by lift id (tram, bridger, sublette, thunder, marmot) */
+  liftLines: Record<string, { name: string; osm: number; bottom: [number, number]; top: [number, number]; pylons: [number, number][] }>;
   spawn: { position: THREE.Vector3; lookAt: THREE.Vector3 };
   /** terrain height (metres above sea level) at world x/z; +x east, -z north */
   getHeightAt(x: number, z: number): number;

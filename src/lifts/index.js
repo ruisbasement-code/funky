@@ -46,6 +46,9 @@ export function createLifts({ scene, renderer, map, quality = 'high', timeScale 
       const a = anchor(def.anchors[0]), b = anchor(def.anchors[1]);
       if (a) def.bottom = a; if (b) def.top = b;
     }
+    // OpenStreetMap stations and towers baked with the map win over the fallbacks above
+    const osm = map.liftLines?.[def.id];
+    if (osm) { def.bottom = osm.bottom; def.top = osm.top; def.pylons = osm.pylons; delete def.offsetBottom; delete def.offsetTop; }
     if (def.offsetBottom) def.bottom = [def.bottom[0] + def.offsetBottom[0], def.bottom[1] + def.offsetBottom[1]];
     if (def.offsetTop) def.top = [def.top[0] + def.offsetTop[0], def.top[1] + def.offsetTop[1]];
     const lay = layoutLift(def, getHeightAt);
