@@ -51,7 +51,36 @@ export function configLayout(o: {
   nextLabel: string;
   extraActions?: HTMLElement[];
 }) {
-  const stageHost = h('div', { class: 'config-stage' }, h('span', { class: 'stage-hint' }, 'Drag to rotate'));
+  const poseBar = h('div', { class: 'pose-bar', role: 'radiogroup', 'aria-label': 'Preview pose' });
+  const poses = [
+    { id: 'stance', name: 'Stance' },
+    { id: 'tuck', name: 'Tuck' },
+    { id: 'trick', name: 'Trick' },
+  ] as const;
+  let pose: (typeof poses)[number]['id'] = 'stance';
+  const renderPoses = () =>
+    poseBar.replaceChildren(
+      ...poses.map((p) =>
+        h(
+          'button',
+          {
+            class: `pose${p.id === pose ? ' on' : ''}`,
+            role: 'radio',
+            'aria-checked': String(p.id === pose),
+            'data-sfx': 'click',
+            onclick: () => {
+              pose = p.id;
+              stage().setPose(p.id);
+              if (p.id !== 'stance') stage().setFocus('full');
+              renderPoses();
+            },
+          },
+          p.name,
+        ),
+      ),
+    );
+  renderPoses();
+  const stageHost = h('div', { class: 'config-stage' }, poseBar, h('span', { class: 'stage-hint' }, 'Drag to rotate'));
   const flow = !!o.params.flow;
   const el = h(
     'div',
@@ -89,6 +118,7 @@ export function configLayout(o: {
     enter() {
       stage().mount(stageHost);
       stage().setFocus(o.focus);
+      stage().setPose('stance');
     },
     leave() {
       // the next screen re-mounts the stage if it needs it

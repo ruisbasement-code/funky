@@ -26,12 +26,12 @@ export const DEFAULT_PROFILE: Profile = {
   discipline: 'snowboard',
   gear: {
     snowboard: { brand: 'northvane', colorway: 0 },
-    ski: { brand: 'glacio', colorway: 1 },
+    ski: { brand: 'kestrel', colorway: 0 },
   },
   outfit: {
     jacketStyle: 'anorak',
-    jacket: '#ff5a36',
-    accent: '#13294b',
+    jacket: '#1b1b1e',
+    accent: '#ff5a36',
     pantsStyle: 'cargo',
     pants: '#3d405b',
     headwear: 'helmet',
